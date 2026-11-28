@@ -13,6 +13,8 @@ echo.
 set "MSG="
 set /p MSG=Describe el cambio y pulsa Enter (o solo Enter): 
 if "%MSG%"=="" set "MSG=Actualizacion del portfolio"
+rem Bump ?v= on CSS/JS links so browsers load the new version right away
+powershell -NoProfile -Command "$f='index.html'; $c=[IO.File]::ReadAllText($f); $v=Get-Date -Format yyyyMMddHHmm; $c=[regex]::Replace($c,'\?v=[0-9]+','?v='+$v); [IO.File]::WriteAllText((Resolve-Path $f),$c,(New-Object Text.UTF8Encoding $false))"
 git add -A
 git commit -m "%MSG%"
 git push
