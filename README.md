@@ -14,6 +14,6 @@ Usa [FormSubmit](https://formsubmit.co), gratis y sin backend.
 3. (Opcional) Para ocultar tu email del código, reemplaza `CONTACT_EMAIL` en `js/main.js` por el alias aleatorio que te da FormSubmit.
 
 ## Editar contenido
-Consulta **[EDITAR.md](EDITAR.md)**: experiencia, proyectos y cabecera se editan en `js/data.js`, y se publican con doble clic en `publicar.bat`.
+Consulta **[EDITAR.md](EDITAR.md)**: experiencia, proyectos y cabecera se editan en `js/data.js`, y se publican con doble clic en `publicar.bat`. Para un cambio de trabajo, usa `editar.bat` (formulario).
 
 El idioma por defecto es español. El tema sigue la preferencia del sistema operativo. Ambas elecciones se recuerdan en el navegador del visitante.

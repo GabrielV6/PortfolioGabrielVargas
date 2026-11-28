@@ -1,0 +1,200 @@
+"""Local editor for the portfolio.
+
+Run with editar.bat (double click). Serves a form on http://127.0.0.1:8770
+that updates js/data.js and publishes to GitHub with git.
+Only listens on localhost.
+"""
+import base64
+import html
+import json
+import re
+import subprocess
+import sys
+import threading
+import webbrowser
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "js" / "data.js"
+INDEX = ROOT / "index.html"
+FORM = Path(__file__).resolve().parent / "editor.html"
+PORT = 8770
+MAX_BODY = 5 * 1024 * 1024
+
+
+def read_data():
+    text = DATA.read_text(encoding="utf-8")
+    marker = "const PORTFOLIO ="
+    i = text.index(marker)
+    body = text[i + len(marker):].strip().rstrip(";").strip()
+    return text[:i], json.loads(body)
+
+
+def write_data(header, data):
+    DATA.write_text(header + "const PORTFOLIO = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n",
+                    encoding="utf-8", newline="\n")
+
+
+def rich(text):
+    """Escape user text but allow **bold**."""
+    t = html.escape((text or "").strip(), quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+
+
+def bi(es, en):
+    es, en = rich(es), rich(en)
+    if not en or en == es:
+        return es
+    return {"es": es, "en": en}
+
+
+def month(iso):
+    return datetime.strptime(iso, "%Y-%m-%d").strftime("%m/%Y")
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-") or "empresa"
+
+
+def lines(s):
+    return [l.strip(" -•\t") for l in (s or "").splitlines() if l.strip(" -•\t")]
+
+
+def git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def bump_version():
+    text = INDEX.read_text(encoding="utf-8")
+    v = datetime.now().strftime("%Y%m%d%H%M")
+    INDEX.write_text(re.sub(r"\?v=[0-9]+", f"?v={v}", text), encoding="utf-8", newline="\n")
+
+
+def apply_new_job(f):
+    header, data = read_data()
+    exp, perfil = data["experiencia"], data["perfil"]
+    labels = {"empresa": "Empresa", "cargo": "Puesto", "inicio": "Fecha de inicio"}
+    for key, label in labels.items():
+        if not (f.get(key) or "").strip():
+            raise ValueError(f"Falta el campo obligatorio: {label}")
+
+    # The current job (no end date) moves to the background
+    if exp and not exp[0].get("hasta"):
+        if not f.get("fin"):
+            raise ValueError("Indica la fecha de fin de tu puesto actual.")
+        exp[0]["hasta"] = month(f["fin"])
+    for e in exp:
+        e["destacado"] = False
+
+    job = {
+        "cargo": rich(f["cargo"]),
+        "empresa": rich(f["empresa"]),
+        "desde": month(f["inicio"]),
+        "hasta": None,
+        "lugar": bi(f.get("lugar_es"), f.get("lugar_en")),
+        "destacado": True,
+    }
+    if f.get("logo_b64"):
+        ext = ".jpg" if "jpeg" in (f.get("logo_type") or "") else ".png"
+        logo_path = ROOT / "assets" / "logos" / (slug(f["empresa"]) + ext)
+        logo_path.parent.mkdir(parents=True, exist_ok=True)
+        logo_path.write_bytes(base64.b64decode(f["logo_b64"].split(",")[-1]))
+        job["logo"] = f"assets/logos/{logo_path.name}"
+    if (f.get("proyecto_es") or "").strip():
+        job["proyecto"] = bi(f["proyecto_es"], f.get("proyecto_en"))
+    es_t, en_t = lines(f.get("tareas_es")), lines(f.get("tareas_en"))
+    job["tareas"] = [bi(t, en_t[i] if i < len(en_t) else "") for i, t in enumerate(es_t)]
+    exp.insert(0, job)
+
+    perfil["puesto"] = rich(f["cargo"])
+    perfil["empresa"] = rich(f["empresa"])
+    if (f.get("ciudad") or "").strip():
+        perfil["ciudad"] = rich(f["ciudad"])
+    if (f.get("titulo_es") or "").strip():
+        perfil["titulo"] = bi(f["titulo_es"], f.get("titulo_en"))
+    if (f.get("resumen_es") or "").strip():
+        perfil["resumen"] = bi(f["resumen_es"], f.get("resumen_en"))
+
+    if (f.get("proy_nombre") or "").strip():
+        for p in data["proyectos"]:
+            p.pop("destacado", None)
+        data["proyectos"].insert(0, {
+            "nombre": rich(f["proy_nombre"]),
+            "empresa": rich(f["empresa"]),
+            "destacado": True,
+            "bandera": (f.get("proy_bandera") or "").strip().lower() or None,
+            "subtitulo": bi(f.get("proy_sub_es"), f.get("proy_sub_en")),
+            "descripcion": bi(f.get("proy_desc_es"), f.get("proy_desc_en")),
+            "etiquetas": [rich(t) for t in (f.get("proy_tags") or "").split(",") if t.strip()],
+        })
+
+    write_data(header, data)
+    return html.unescape(f"{f['cargo'].strip()} · {f['empresa'].strip()}")
+
+
+def publish(message):
+    bump_version()
+    log = []
+    for step in (("pull", "--rebase", "--autostash"), ("add", "-A"), ("commit", "-m", message), ("push",)):
+        code, out = git(*step)
+        log.append(f"$ git {' '.join(step)}\n{out}")
+        if code != 0 and not (step[0] == "commit" and "nothing to commit" in out):
+            return False, "\n\n".join(log)
+    return True, "\n\n".join(log)
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+    def send(self, code, body, ctype="application/json"):
+        data = body if isinstance(body, bytes) else body.encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            return self.send(200, FORM.read_bytes(), "text/html")
+        if self.path == "/api/data":
+            return self.send(200, json.dumps(read_data()[1], ensure_ascii=False))
+        self.send(404, '{"error":"not found"}')
+
+    def do_POST(self):
+        # Only accept requests coming from this editor page
+        origin = self.headers.get("Origin", "")
+        if origin not in (f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}"):
+            return self.send(403, '{"ok":false,"log":"forbidden"}')
+        length = int(self.headers.get("Content-Length", 0))
+        if length > MAX_BODY:
+            return self.send(413, '{"ok":false,"log":"Archivo demasiado grande"}')
+        if self.path != "/api/new-job":
+            return self.send(404, '{"error":"not found"}')
+        try:
+            f = json.loads(self.rfile.read(length) or b"{}")
+            title = apply_new_job(f)
+            if f.get("no_push"):
+                ok, log = True, "Guardado en tu ordenador (sin publicar). Usa publicar.bat cuando quieras subirlo."
+            else:
+                ok, log = publish(f"Nuevo puesto: {title}")
+            self.send(200, json.dumps({"ok": ok, "log": log}, ensure_ascii=False))
+        except Exception as e:  # report any problem back to the form
+            self.send(400, json.dumps({"ok": False, "log": f"Error: {e}"}, ensure_ascii=False))
+
+
+def main():
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    url = f"http://127.0.0.1:{PORT}/"
+    print(f"Editor abierto en {url}  (cierra esta ventana para salir)")
+    if "--no-browser" not in sys.argv:
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    srv.serve_forever()
+
+
+if __name__ == "__main__":
+    main()

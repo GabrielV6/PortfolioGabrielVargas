@@ -1,214 +1,382 @@
 // =====================================================================
-//  CONTENIDO DEL PORTFOLIO — edita SOLO este archivo para actualizar la web
+//  CONTENIDO DEL PORTFOLIO
 // =====================================================================
-//
-//  Reglas simples:
-//   • Los textos con dos idiomas se escriben así:  { es: "Hola", en: "Hello" }
-//     Si un texto es igual en ambos idiomas, basta con "Texto".
-//   • Puedes usar <strong>negrita</strong> dentro de los textos.
-//   • Cada bloque termina con una coma:  { ... },
-//   • Para ver el resultado: abre index.html con doble clic.
-//   • Para publicar: doble clic en publicar.bat
-//
-//  Guía completa con ejemplos: EDITAR.md
+//  La forma f?cil de actualizarlo: doble clic en  editar.bat  (formulario).
+//  Si prefieres editar a mano, respeta el formato JSON: claves y textos
+//  entre comillas dobles y comas entre elementos. Ver EDITAR.md
 // =====================================================================
-
 const PORTFOLIO = {
-  // ---------------------------------------------------------------
-  // PERFIL: lo que aparece arriba del todo (cabecera de la web)
-  // ---------------------------------------------------------------
-  perfil: {
-    puesto: "Senior Consultant",
-    empresa: "Deloitte",
-    ciudad: "Madrid",
-    titulo: { es: "Consultor SAP IS-U &amp; S/4HANA Utilities", en: "SAP IS-U &amp; S/4HANA Utilities Consultant" },
-    resumen: {
-      es: "Consultor SAP IS-U con visión <strong>end-to-end</strong> del negocio Utilities (luz, agua y gas). Combino conocimiento funcional, técnico y de procesos para diseñar soluciones que conectan sistemas, equipos y negocio. Actualmente en la implementación de S/4HANA Utilities para <strong>Naturgy Industrial</strong>.",
-      en: "SAP IS-U consultant with an <strong>end-to-end</strong> view of the Utilities business (power, water and gas). I combine functional, technical and process knowledge to design solutions that connect systems, teams and business. Currently working on the S/4HANA Utilities implementation for <strong>Naturgy Industrial</strong>.",
+  "perfil": {
+    "puesto": "Senior Consultant",
+    "empresa": "Deloitte",
+    "ciudad": "Madrid",
+    "titulo": {
+      "es": "Consultor SAP IS-U &amp; S/4HANA Utilities",
+      "en": "SAP IS-U &amp; S/4HANA Utilities Consultant"
     },
-    // Fecha de inicio de tu carrera (año, mes): calcula los "años de experiencia"
-    inicioCarrera: [2021, 3],
+    "resumen": {
+      "es": "Consultor SAP IS-U con visión <strong>end-to-end</strong> del negocio Utilities (luz, agua y gas). Combino conocimiento funcional, técnico y de procesos para diseñar soluciones que conectan sistemas, equipos y negocio. Actualmente en la implementación de S/4HANA Utilities para <strong>Naturgy Industrial</strong>.",
+      "en": "SAP IS-U consultant with an <strong>end-to-end</strong> view of the Utilities business (power, water and gas). I combine functional, technical and process knowledge to design solutions that connect systems, teams and business. Currently working on the S/4HANA Utilities implementation for <strong>Naturgy Industrial</strong>."
+    },
+    "inicioCarrera": [
+      2021,
+      3
+    ]
   },
-
-  // ---------------------------------------------------------------
-  // EXPERIENCIA: de la más reciente a la más antigua.
-  // Para añadir un trabajo nuevo, copia un bloque { ... }, pégalo ARRIBA
-  // del todo y cambia los datos. hasta: null  =>  muestra "Presente".
-  // destacado: true  =>  resalta el punto de la línea de tiempo.
-  // logo: imagen cuadrada en assets/logos/ (si no hay, se muestra la inicial).
-  // ---------------------------------------------------------------
-  experiencia: [
+  "experiencia": [
     {
-      cargo: "Senior Consultant",
-      empresa: "Deloitte",
-      logo: "assets/logos/deloitte.png",
-      desde: "02/2026",
-      hasta: null,
-      lugar: { es: "Madrid, España", en: "Madrid, Spain" },
-      proyecto: {
-        es: "Proyecto: Naturgy Industrial — Implementación SAP S/4HANA Utilities",
-        en: "Project: Naturgy Industrial — SAP S/4HANA Utilities implementation",
+      "cargo": "Senior Consultant",
+      "empresa": "Deloitte",
+      "logo": "assets/logos/deloitte.png",
+      "desde": "02/2026",
+      "hasta": null,
+      "lugar": {
+        "es": "Madrid, España",
+        "en": "Madrid, Spain"
       },
-      destacado: true,
-      tareas: [
-        { es: "Miembro del <strong>Design Authority Board (DAB)</strong>: validación y definición de soluciones funcionales y técnicas.", en: "Member of the <strong>Design Authority Board (DAB)</strong>: validating and defining functional and technical solutions." },
-        { es: "Visión <strong>end-to-end (E2E) del proceso de negocio entre Salesforce y SAP IS-U</strong>: modelo de objetos de Salesforce, sus relaciones y su integración con SAP a lo largo del ciclo comercial.", en: "<strong>End-to-end (E2E) view of the business process across Salesforce and SAP IS-U</strong>: Salesforce object model, object relationships and their integration with SAP throughout the commercial lifecycle." },
-        { es: "Procesos de <strong>Switching</strong> con las distribuidoras: solicitudes de activación, altas y cambios de comercializador, y su seguimiento de extremo a extremo entre Salesforce y SAP.", en: "<strong>Switching</strong> processes with distribution system operators (DSOs): activation requests, new connections and supplier changes, tracked end to end across Salesforce and SAP." },
-        { es: "Análisis de procesos de negocio y requerimientos funcionales.", en: "Business process and functional requirements analysis." },
-        { es: "Evaluación de impactos y definición de soluciones dentro del ecosistema SAP IS-U.", en: "Impact assessment and solution definition within the SAP IS-U ecosystem." },
-        { es: "Coordinación con equipos funcionales, técnicos y de negocio.", en: "Coordination with functional, technical and business teams." },
-        { es: "Pruebas integrales (E2E), gestión de incidencias y seguimiento de defectos.", en: "End-to-end (E2E) testing, incident management and defect tracking." },
-        { es: "Elaboración y revisión de documentación funcional y técnica; soporte en diseño, implementación y puesta en marcha.", en: "Writing and reviewing functional and technical documentation; support in design, implementation and go-live." },
-      ],
-    },
-    {
-      cargo: "Functional Consultant ERP",
-      empresa: "Softtek",
-      logo: "assets/logos/softtek.png",
-      desde: "05/2025",
-      hasta: "02/2026",
-      lugar: "Buenos Aires, Argentina",
-      tareas: [
-        { es: "Consultor funcional Billing &amp; Invoicing (B&amp;I).", en: "Billing &amp; Invoicing (B&amp;I) functional consultant." },
-        { es: "Consultor técnico-funcional CS | DM | EDM en el sector de luz, agua y gas.", en: "Techno-functional consultant for CS | DM | EDM in the power, water and gas industry." },
-        { es: "Documentación técnica y funcional, resolución de incidencias, evolutivos y gestión de proyectos.", en: "Technical and functional documentation, incident resolution, enhancements and project management." },
-      ],
-    },
-    {
-      cargo: "Packaged App Development Sr. Analyst",
-      empresa: "Accenture",
-      logo: "assets/logos/accenture.png",
-      desde: "08/2024",
-      hasta: "05/2025",
-      lugar: "Buenos Aires, Argentina",
-      tareas: [
-        { es: "Gestión de las mesas funcionales de B&amp;I y Contrataciones (CS).", en: "Managed the B&amp;I and Customer Service (CS) functional desks." },
-        { es: "Gestión del backlog con el cliente: priorización, definición de necesidades y seguimiento de entregables.", en: "Backlog management with the client: prioritization, requirements definition and deliverable tracking." },
-        { es: "Administración de recursos y SLA, definición de estrategias y análisis de soluciones.", en: "Resource and SLA management, strategy definition and solution analysis." },
-      ],
-    },
-    {
-      cargo: "Packaged App Development Analyst",
-      empresa: "Accenture",
-      logo: "assets/logos/accenture.png",
-      desde: "05/2022",
-      hasta: "07/2024",
-      lugar: "Buenos Aires, Argentina",
-      tareas: [
-        { es: "Consultor funcional SAP IS-U especializado en CS, DM, EDM y Seguridad, con experiencia en S/4HANA y .NET.", en: "SAP IS-U functional consultant specialized in CS, DM, EDM and Security, with S/4HANA and .NET experience." },
-        { es: "Integración de sistemas mediante Web Services y SQL; soporte a SAP y Salesforce.", en: "System integration through Web Services and SQL; support for SAP and Salesforce." },
-        { es: "Gestión de incidencias, análisis de requerimientos, debugging, ServiceNow y Jira (ITSM).", en: "Incident management, requirements analysis, debugging, ServiceNow and Jira (ITSM)." },
-      ],
-    },
-    {
-      cargo: "Application Development Associate",
-      empresa: "Accenture",
-      logo: "assets/logos/accenture.png",
-      desde: "03/2021",
-      hasta: "04/2022",
-      lugar: "Buenos Aires, Argentina",
-      tareas: [
-        { es: "Consultor SAP IS-U — CS | DM | EDM | Seguridad.", en: "SAP IS-U Consultant — CS | DM | EDM | Security." },
-        { es: "Soporte y capacitación a usuarios, relevamiento de incidencias y documentación funcional.", en: "User support and training, incident and requirements gathering, functional documentation." },
-        { es: "QA Tester de funcionalidades desarrolladas en SAP.", en: "QA tester for features developed in SAP." },
-      ],
-    },
-  ],
-
-  // ---------------------------------------------------------------
-  // PROYECTOS: tarjetas de la sección "Proyectos".
-  // bandera: código de país de 2 letras (es, ar, cl, co, mx, de, us…) o null.
-  // destacado: true  =>  tarjeta grande y resaltada (normalmente solo una).
-  // enlace: URL opcional (por ejemplo, un repositorio de GitHub).
-  // ---------------------------------------------------------------
-  proyectos: [
-    {
-      nombre: "Naturgy Industrial",
-      empresa: "Deloitte",
-      destacado: true,
-      bandera: "es",
-      subtitulo: { es: "España · SAP S/4HANA Utilities", en: "Spain · SAP S/4HANA Utilities" },
-      descripcion: {
-        es: "Implementación de SAP S/4HANA para el negocio industrial de Naturgy, con una visión completa del flujo <strong>Salesforce ↔ SAP</strong> y de los procesos de <strong>Switching</strong> con las distribuidoras: diseño de soluciones IS-U, pruebas E2E y puesta en marcha.",
-        en: "SAP S/4HANA implementation for Naturgy's industrial business, with a full view of the <strong>Salesforce ↔ SAP</strong> flow and the <strong>Switching</strong> processes with distribution operators: IS-U solution design, E2E testing and go-live.",
+      "proyecto": {
+        "es": "Proyecto: Naturgy Industrial — Implementación SAP S/4HANA Utilities",
+        "en": "Project: Naturgy Industrial — SAP S/4HANA Utilities implementation"
       },
-      etiquetas: ["S/4HANA", "IS-U", "Salesforce", "Switching", "E2E"],
+      "destacado": true,
+      "tareas": [
+        {
+          "es": "Miembro del <strong>Design Authority Board (DAB)</strong>: validación y definición de soluciones funcionales y técnicas.",
+          "en": "Member of the <strong>Design Authority Board (DAB)</strong>: validating and defining functional and technical solutions."
+        },
+        {
+          "es": "Visión <strong>end-to-end (E2E) del proceso de negocio entre Salesforce y SAP IS-U</strong>: modelo de objetos de Salesforce, sus relaciones y su integración con SAP a lo largo del ciclo comercial.",
+          "en": "<strong>End-to-end (E2E) view of the business process across Salesforce and SAP IS-U</strong>: Salesforce object model, object relationships and their integration with SAP throughout the commercial lifecycle."
+        },
+        {
+          "es": "Procesos de <strong>Switching</strong> con las distribuidoras: solicitudes de activación, altas y cambios de comercializador, y su seguimiento de extremo a extremo entre Salesforce y SAP.",
+          "en": "<strong>Switching</strong> processes with distribution system operators (DSOs): activation requests, new connections and supplier changes, tracked end to end across Salesforce and SAP."
+        },
+        {
+          "es": "Análisis de procesos de negocio y requerimientos funcionales.",
+          "en": "Business process and functional requirements analysis."
+        },
+        {
+          "es": "Evaluación de impactos y definición de soluciones dentro del ecosistema SAP IS-U.",
+          "en": "Impact assessment and solution definition within the SAP IS-U ecosystem."
+        },
+        {
+          "es": "Coordinación con equipos funcionales, técnicos y de negocio.",
+          "en": "Coordination with functional, technical and business teams."
+        },
+        {
+          "es": "Pruebas integrales (E2E), gestión de incidencias y seguimiento de defectos.",
+          "en": "End-to-end (E2E) testing, incident management and defect tracking."
+        },
+        {
+          "es": "Elaboración y revisión de documentación funcional y técnica; soporte en diseño, implementación y puesta en marcha.",
+          "en": "Writing and reviewing functional and technical documentation; support in design, implementation and go-live."
+        }
+      ]
     },
     {
-      nombre: "ENEL Argentina",
-      empresa: "Accenture",
-      bandera: "ar",
-      subtitulo: "Argentina · SAP IS-U",
-      descripcion: { es: "AMS de SAP IS-U como referente técnico-funcional de facturación y contrataciones.", en: "SAP IS-U AMS as the techno-functional lead for billing and customer contracts." },
-      tareas: [
-        { es: "Gestión de las mesas funcionales B&amp;I y CS: backlog con el cliente, priorización, recursos y SLA.", en: "Managed the B&amp;I and CS functional desks: client backlog, prioritization, resources and SLAs." },
-        { es: "Facturación (B&amp;I): cálculo, facturación e impresión.", en: "Billing (B&amp;I): billing calculation, invoicing and bill printing." },
-        { es: "Contrataciones (CS): altas, bajas y cambios de titular.", en: "Customer contracts (CS): move-ins, move-outs and change of account holder." },
-        { es: "Incidencias y evolutivos con debugging ABAP, pruebas y documentación funcional y técnica.", en: "Incidents and enhancements with ABAP debugging, testing and functional/technical documentation." },
-        { es: "Integraciones vía Web Services y SQL con Salesforce; gestión en ServiceNow y Jira.", en: "Integrations via Web Services and SQL with Salesforce; ticket management in ServiceNow and Jira." },
-      ],
-      etiquetas: ["B&amp;I", "CS", "AMS", "ABAP", "Salesforce"],
+      "cargo": "Functional Consultant ERP",
+      "empresa": "Softtek",
+      "logo": "assets/logos/softtek.png",
+      "desde": "05/2025",
+      "hasta": "02/2026",
+      "lugar": "Buenos Aires, Argentina",
+      "tareas": [
+        {
+          "es": "Consultor funcional Billing &amp; Invoicing (B&amp;I).",
+          "en": "Billing &amp; Invoicing (B&amp;I) functional consultant."
+        },
+        {
+          "es": "Consultor técnico-funcional CS | DM | EDM en el sector de luz, agua y gas.",
+          "en": "Techno-functional consultant for CS | DM | EDM in the power, water and gas industry."
+        },
+        {
+          "es": "Documentación técnica y funcional, resolución de incidencias, evolutivos y gestión de proyectos.",
+          "en": "Technical and functional documentation, incident resolution, enhancements and project management."
+        }
+      ]
     },
     {
-      nombre: "ENEL Chile",
-      empresa: "Accenture",
-      bandera: "cl",
-      subtitulo: "Chile · SAP IS-U",
-      descripcion: { es: "Soporte funcional SAP IS-U en los módulos CS, DM y EDM.", en: "SAP IS-U functional support for the CS, DM and EDM modules." },
-      tareas: [
-        { es: "Resolución de incidencias y desarrollo de evolutivos, con debugging ABAP.", en: "Incident resolution and enhancement development, with ABAP debugging." },
-        { es: "Pruebas funcionales y documentación funcional y técnica.", en: "Functional testing and functional/technical documentation." },
-        { es: "Integraciones mediante Web Services y SQL.", en: "Integrations through Web Services and SQL." },
-        { es: "Capacitación a usuarios y gestión de tickets en ServiceNow y Jira.", en: "User training and ticket management in ServiceNow and Jira." },
-      ],
-      etiquetas: ["CS", "DM", "EDM", "ABAP"],
+      "cargo": "Packaged App Development Sr. Analyst",
+      "empresa": "Accenture",
+      "logo": "assets/logos/accenture.png",
+      "desde": "08/2024",
+      "hasta": "05/2025",
+      "lugar": "Buenos Aires, Argentina",
+      "tareas": [
+        {
+          "es": "Gestión de las mesas funcionales de B&amp;I y Contrataciones (CS).",
+          "en": "Managed the B&amp;I and Customer Service (CS) functional desks."
+        },
+        {
+          "es": "Gestión del backlog con el cliente: priorización, definición de necesidades y seguimiento de entregables.",
+          "en": "Backlog management with the client: prioritization, requirements definition and deliverable tracking."
+        },
+        {
+          "es": "Administración de recursos y SLA, definición de estrategias y análisis de soluciones.",
+          "en": "Resource and SLA management, strategy definition and solution analysis."
+        }
+      ]
     },
     {
-      nombre: "ENEL Colombia · Codensa",
-      empresa: "Accenture",
-      bandera: "co",
-      subtitulo: "Colombia · SAP IS-U",
-      descripcion: { es: "Consultoría funcional SAP IS-U en CS, DM y EDM.", en: "SAP IS-U functional consulting for CS, DM and EDM." },
-      tareas: [
-        { es: "Relevamiento de requerimientos y documentación funcional.", en: "Requirements gathering and functional documentation." },
-        { es: "Integraciones vía Web Services y SQL, incluida la interacción con Salesforce.", en: "Integrations via Web Services and SQL, including interaction with Salesforce." },
-        { es: "QA de desarrollos SAP, incidencias y evolutivos con debugging ABAP.", en: "QA of SAP developments, incidents and enhancements with ABAP debugging." },
-        { es: "Gestión de incidencias en ServiceNow y Jira.", en: "Incident management in ServiceNow and Jira." },
-      ],
-      etiquetas: ["IS-U", "Web Services", "QA", "Salesforce"],
+      "cargo": "Packaged App Development Analyst",
+      "empresa": "Accenture",
+      "logo": "assets/logos/accenture.png",
+      "desde": "05/2022",
+      "hasta": "07/2024",
+      "lugar": "Buenos Aires, Argentina",
+      "tareas": [
+        {
+          "es": "Consultor funcional SAP IS-U especializado en CS, DM, EDM y Seguridad, con experiencia en S/4HANA y .NET.",
+          "en": "SAP IS-U functional consultant specialized in CS, DM, EDM and Security, with S/4HANA and .NET experience."
+        },
+        {
+          "es": "Integración de sistemas mediante Web Services y SQL; soporte a SAP y Salesforce.",
+          "en": "System integration through Web Services and SQL; support for SAP and Salesforce."
+        },
+        {
+          "es": "Gestión de incidencias, análisis de requerimientos, debugging, ServiceNow y Jira (ITSM).",
+          "en": "Incident management, requirements analysis, debugging, ServiceNow and Jira (ITSM)."
+        }
+      ]
     },
     {
-      nombre: "ENEL Colombia · Emgesa",
-      empresa: "Accenture",
-      bandera: "co",
-      subtitulo: "Colombia · SAP IS-U",
-      descripcion: { es: "Seguridad SAP y soporte a usuarios.", en: "SAP security and user support." },
-      tareas: [
-        { es: "Gestión de roles y autorizaciones en SAP.", en: "SAP roles and authorizations management." },
-        { es: "Soporte y capacitación a usuarios.", en: "User support and training." },
-        { es: "Pruebas y documentación funcional.", en: "Testing and functional documentation." },
-      ],
-      etiquetas: [{ es: "Seguridad", en: "Security" }, { es: "Roles y autorizaciones", en: "Roles &amp; authorizations" }, { es: "Soporte", en: "Support" }],
-    },
-    {
-      nombre: "ESSBIO",
-      empresa: "Accenture",
-      bandera: "cl",
-      subtitulo: { es: "Chile · Sector agua", en: "Chile · Water industry" },
-      descripcion: { es: "Consultoría SAP IS-U para el sector sanitario.", en: "SAP IS-U consulting for the water utility sector." },
-      tareas: [
-        { es: "Resolución de incidencias y evolutivos.", en: "Incident resolution and enhancements." },
-        { es: "Pruebas y documentación funcional.", en: "Testing and functional documentation." },
-        { es: "Capacitación a usuarios.", en: "User training." },
-      ],
-      etiquetas: ["IS-U", { es: "Agua", en: "Water" }, "QA"],
-    },
-    {
-      nombre: "Senderos Seguros",
-      bandera: null,
-      subtitulo: { es: "💻 Desarrollo .NET / Java", en: "💻 .NET / Java development" },
-      descripcion: { es: "Proyecto de desarrollo back-end con base de datos SQL.", en: "Back-end development project with a SQL database." },
-      enlace: "https://github.com/GabrielV6/SenderosSeguros",
-    },
+      "cargo": "Application Development Associate",
+      "empresa": "Accenture",
+      "logo": "assets/logos/accenture.png",
+      "desde": "03/2021",
+      "hasta": "04/2022",
+      "lugar": "Buenos Aires, Argentina",
+      "tareas": [
+        {
+          "es": "Consultor SAP IS-U — CS | DM | EDM | Seguridad.",
+          "en": "SAP IS-U Consultant — CS | DM | EDM | Security."
+        },
+        {
+          "es": "Soporte y capacitación a usuarios, relevamiento de incidencias y documentación funcional.",
+          "en": "User support and training, incident and requirements gathering, functional documentation."
+        },
+        {
+          "es": "QA Tester de funcionalidades desarrolladas en SAP.",
+          "en": "QA tester for features developed in SAP."
+        }
+      ]
+    }
   ],
+  "proyectos": [
+    {
+      "nombre": "Naturgy Industrial",
+      "empresa": "Deloitte",
+      "destacado": true,
+      "bandera": "es",
+      "subtitulo": {
+        "es": "España · SAP S/4HANA Utilities",
+        "en": "Spain · SAP S/4HANA Utilities"
+      },
+      "descripcion": {
+        "es": "Implementación de SAP S/4HANA para el negocio industrial de Naturgy, con una visión completa del flujo <strong>Salesforce ↔ SAP</strong> y de los procesos de <strong>Switching</strong> con las distribuidoras: diseño de soluciones IS-U, pruebas E2E y puesta en marcha.",
+        "en": "SAP S/4HANA implementation for Naturgy's industrial business, with a full view of the <strong>Salesforce ↔ SAP</strong> flow and the <strong>Switching</strong> processes with distribution operators: IS-U solution design, E2E testing and go-live."
+      },
+      "etiquetas": [
+        "S/4HANA",
+        "IS-U",
+        "Salesforce",
+        "Switching",
+        "E2E"
+      ]
+    },
+    {
+      "nombre": "ENEL Argentina",
+      "empresa": "Accenture",
+      "bandera": "ar",
+      "subtitulo": "Argentina · SAP IS-U",
+      "descripcion": {
+        "es": "AMS de SAP IS-U como referente técnico-funcional de facturación y contrataciones.",
+        "en": "SAP IS-U AMS as the techno-functional lead for billing and customer contracts."
+      },
+      "tareas": [
+        {
+          "es": "Gestión de las mesas funcionales B&amp;I y CS: backlog con el cliente, priorización, recursos y SLA.",
+          "en": "Managed the B&amp;I and CS functional desks: client backlog, prioritization, resources and SLAs."
+        },
+        {
+          "es": "Facturación (B&amp;I): cálculo, facturación e impresión.",
+          "en": "Billing (B&amp;I): billing calculation, invoicing and bill printing."
+        },
+        {
+          "es": "Contrataciones (CS): altas, bajas y cambios de titular.",
+          "en": "Customer contracts (CS): move-ins, move-outs and change of account holder."
+        },
+        {
+          "es": "Incidencias y evolutivos con debugging ABAP, pruebas y documentación funcional y técnica.",
+          "en": "Incidents and enhancements with ABAP debugging, testing and functional/technical documentation."
+        },
+        {
+          "es": "Integraciones vía Web Services y SQL con Salesforce; gestión en ServiceNow y Jira.",
+          "en": "Integrations via Web Services and SQL with Salesforce; ticket management in ServiceNow and Jira."
+        }
+      ],
+      "etiquetas": [
+        "B&amp;I",
+        "CS",
+        "AMS",
+        "ABAP",
+        "Salesforce"
+      ]
+    },
+    {
+      "nombre": "ENEL Chile",
+      "empresa": "Accenture",
+      "bandera": "cl",
+      "subtitulo": "Chile · SAP IS-U",
+      "descripcion": {
+        "es": "Soporte funcional SAP IS-U en los módulos CS, DM y EDM.",
+        "en": "SAP IS-U functional support for the CS, DM and EDM modules."
+      },
+      "tareas": [
+        {
+          "es": "Resolución de incidencias y desarrollo de evolutivos, con debugging ABAP.",
+          "en": "Incident resolution and enhancement development, with ABAP debugging."
+        },
+        {
+          "es": "Pruebas funcionales y documentación funcional y técnica.",
+          "en": "Functional testing and functional/technical documentation."
+        },
+        {
+          "es": "Integraciones mediante Web Services y SQL.",
+          "en": "Integrations through Web Services and SQL."
+        },
+        {
+          "es": "Capacitación a usuarios y gestión de tickets en ServiceNow y Jira.",
+          "en": "User training and ticket management in ServiceNow and Jira."
+        }
+      ],
+      "etiquetas": [
+        "CS",
+        "DM",
+        "EDM",
+        "ABAP"
+      ]
+    },
+    {
+      "nombre": "ENEL Colombia · Codensa",
+      "empresa": "Accenture",
+      "bandera": "co",
+      "subtitulo": "Colombia · SAP IS-U",
+      "descripcion": {
+        "es": "Consultoría funcional SAP IS-U en CS, DM y EDM.",
+        "en": "SAP IS-U functional consulting for CS, DM and EDM."
+      },
+      "tareas": [
+        {
+          "es": "Relevamiento de requerimientos y documentación funcional.",
+          "en": "Requirements gathering and functional documentation."
+        },
+        {
+          "es": "Integraciones vía Web Services y SQL, incluida la interacción con Salesforce.",
+          "en": "Integrations via Web Services and SQL, including interaction with Salesforce."
+        },
+        {
+          "es": "QA de desarrollos SAP, incidencias y evolutivos con debugging ABAP.",
+          "en": "QA of SAP developments, incidents and enhancements with ABAP debugging."
+        },
+        {
+          "es": "Gestión de incidencias en ServiceNow y Jira.",
+          "en": "Incident management in ServiceNow and Jira."
+        }
+      ],
+      "etiquetas": [
+        "IS-U",
+        "Web Services",
+        "QA",
+        "Salesforce"
+      ]
+    },
+    {
+      "nombre": "ENEL Colombia · Emgesa",
+      "empresa": "Accenture",
+      "bandera": "co",
+      "subtitulo": "Colombia · SAP IS-U",
+      "descripcion": {
+        "es": "Seguridad SAP y soporte a usuarios.",
+        "en": "SAP security and user support."
+      },
+      "tareas": [
+        {
+          "es": "Gestión de roles y autorizaciones en SAP.",
+          "en": "SAP roles and authorizations management."
+        },
+        {
+          "es": "Soporte y capacitación a usuarios.",
+          "en": "User support and training."
+        },
+        {
+          "es": "Pruebas y documentación funcional.",
+          "en": "Testing and functional documentation."
+        }
+      ],
+      "etiquetas": [
+        {
+          "es": "Seguridad",
+          "en": "Security"
+        },
+        {
+          "es": "Roles y autorizaciones",
+          "en": "Roles &amp; authorizations"
+        },
+        {
+          "es": "Soporte",
+          "en": "Support"
+        }
+      ]
+    },
+    {
+      "nombre": "ESSBIO",
+      "empresa": "Accenture",
+      "bandera": "cl",
+      "subtitulo": {
+        "es": "Chile · Sector agua",
+        "en": "Chile · Water industry"
+      },
+      "descripcion": {
+        "es": "Consultoría SAP IS-U para el sector sanitario.",
+        "en": "SAP IS-U consulting for the water utility sector."
+      },
+      "tareas": [
+        {
+          "es": "Resolución de incidencias y evolutivos.",
+          "en": "Incident resolution and enhancements."
+        },
+        {
+          "es": "Pruebas y documentación funcional.",
+          "en": "Testing and functional documentation."
+        },
+        {
+          "es": "Capacitación a usuarios.",
+          "en": "User training."
+        }
+      ],
+      "etiquetas": [
+        "IS-U",
+        {
+          "es": "Agua",
+          "en": "Water"
+        },
+        "QA"
+      ]
+    },
+    {
+      "nombre": "Senderos Seguros",
+      "bandera": null,
+      "subtitulo": {
+        "es": "💻 Desarrollo .NET / Java",
+        "en": "💻 .NET / Java development"
+      },
+      "descripcion": {
+        "es": "Proyecto de desarrollo back-end con base de datos SQL.",
+        "en": "Back-end development project with a SQL database."
+      },
+      "enlace": "https://github.com/GabrielV6/SenderosSeguros"
+    }
+  ]
 };

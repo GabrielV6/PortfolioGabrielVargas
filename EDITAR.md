@@ -1,63 +1,35 @@
-# Cómo editar y publicar el portfolio (sin IA)
+# Cómo actualizar el portfolio (sin IA)
 
-Todo se hace en 3 pasos: **editar `js/data.js` → revisar → `publicar.bat`**.
+## Cambio de trabajo: `editar.bat` (recomendado)
 
-## 1. Editar
+1. Doble clic en **`editar.bat`**. Se abre un formulario en tu navegador (no cierres la ventana negra mientras lo usas).
+2. Rellena:
+   - **Fechas:** fin del puesto actual e inicio del nuevo.
+   - **Nuevo puesto:** empresa, rol, lugar, logo (opcional) y tareas (una por línea; `**texto**` = negrita).
+   - **Cabecera:** titular y resumen. El resumen viene relleno con el actual; cámbialo para que hable del nuevo puesto.
+   - **Proyecto destacado** (opcional): sustituye a la tarjeta grande de Proyectos.
+   - Los campos en inglés son opcionales; si los dejas vacíos se usa el español.
+3. Pulsa **Actualizar y publicar**. La web se actualiza en GitHub en 1-2 minutos.
 
-Abre `js/data.js` con VS Code o el Bloc de notas. Ahí está todo lo que cambia con el tiempo:
+Qué hace automáticamente:
+- Pone la fecha de fin a tu puesto actual y lo pasa a segundo plano.
+- Coloca el nuevo puesto primero en la experiencia, resaltado, y en la cabecera.
+- Recalcula proyectos, países y años de experiencia.
+- Hace commit y push a GitHub.
 
-| Sección | Qué controla |
-|---|---|
-| `perfil` | Cabecera: puesto, empresa, ciudad, titular y resumen |
-| `experiencia` | Línea de tiempo de la sección "Experiencia" |
-| `proyectos` | Tarjetas de la sección "Proyectos" |
+Si marcas **"Solo guardar en mi ordenador"**, no publica: revisa con doble clic en `index.html` y publica después con `publicar.bat`.
 
-Reglas:
-- Texto en dos idiomas: `{ es: "Hola", en: "Hello" }`. Si es igual en ambos, basta con `"Texto"`.
-- Negrita: `<strong>texto</strong>`.
-- Cada bloque `{ ... }` termina con una coma.
-- El número de proyectos, los países y los años de experiencia se calculan solos.
+## Otros cambios
 
-### Ejemplo: cambio de trabajo
+- **Corregir un texto a mano:** `js/data.js` (formato JSON: claves y textos entre comillas dobles, comas entre elementos). Luego `publicar.bat`.
+- **CV:** reemplaza `assets/GabrielVargas_CV.pdf` (mismo nombre) y ejecuta `publicar.bat`.
+- **Foto:** reemplaza `assets/profile.jpg`.
+- **"Sobre mí", "Qué aporto", "Habilidades" y "Contacto":** el español está en `index.html` y el inglés en `js/main.js` (objeto `EN`).
 
-1. En `perfil`, cambia `empresa`, `puesto`, `ciudad` y el `resumen`.
-2. En `experiencia`, al trabajo de Deloitte ponle `hasta: "06/2027"` (la fecha en que terminas) y `destacado: false`.
-3. Pega este bloque **arriba del todo** dentro de `experiencia: [` y rellénalo:
+> Si una sección aparece vacía tras editar `data.js` a mano, falta una coma o unas comillas. Pulsa F12 → *Console* para ver el error.
 
-```js
-    {
-      cargo: "Nombre del puesto",
-      empresa: "Nueva Empresa",
-      desde: "07/2027",
-      hasta: null,
-      lugar: { es: "Madrid, España", en: "Madrid, Spain" },
-      proyecto: { es: "Proyecto: ...", en: "Project: ..." },
-      destacado: true,
-      tareas: [
-        { es: "Tarea 1 en español.", en: "Task 1 in English." },
-        { es: "Tarea 2 en español.", en: "Task 2 in English." },
-      ],
-    },
-```
+## Requisitos
 
-4. (Opcional) En `proyectos`, quita `destacado: true` del proyecto de Naturgy y añade el nuevo proyecto con `destacado: true`, copiando cualquier tarjeta existente.
-
-### Otros cambios
-
-- **CV:** reemplaza `assets/GabrielVargas_CV.pdf` por el nuevo con el mismo nombre.
-- **Foto:** reemplaza `assets/profile.jpg` (imagen cuadrada).
-- **"Sobre mí", "Qué aporto", "Habilidades" y "Contacto":** el texto en español está en `index.html` y el inglés en `js/main.js` (objeto `EN`), con la misma clave `data-i18n`.
-
-## 2. Revisar
-
-Haz doble clic en `index.html` para verlo en el navegador. Pulsa **EN** para revisar el inglés.
-
-> Si una sección aparece vacía, casi siempre falta una coma o unas comillas en `data.js`. Pulsa F12 → pestaña *Console* para ver la línea con el error.
-
-## 3. Publicar
-
-Haz doble clic en **`publicar.bat`**, escribe una descripción corta (por ejemplo "Nuevo trabajo en X") y pulsa Enter.
-En 1-2 minutos la web se actualiza en https://gabrielv6.github.io/PortfolioGabrielVargas/
-
-Si usas otro ordenador, primero clona el repositorio:
-`git clone https://github.com/GabrielV6/PortfolioGabrielVargas.git`
+- Python instalado (ya lo tienes en este ordenador).
+- En otro ordenador: instala Python y Git, y clona el repositorio:
+  `git clone https://github.com/GabrielV6/PortfolioGabrielVargas.git`
