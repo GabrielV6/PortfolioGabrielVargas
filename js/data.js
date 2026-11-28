@@ -7,7 +7,7 @@
 // =====================================================================
 const PORTFOLIO = {
   "perfil": {
-    "puesto": "Senior Consultant",
+    "puesto": "Senior Consultant2",
     "empresa": "Deloitte",
     "ciudad": "Madrid",
     "titulo": {
