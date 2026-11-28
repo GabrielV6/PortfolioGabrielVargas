@@ -179,6 +179,37 @@ def save_all(new):
     update_head(new["perfil"])
 
 
+def history(limit=15):
+    """Recent commits whose data.js is compatible with the current website, so they can be restored."""
+    code, out = git("log", f"-{limit}", "--date=format:%d/%m/%Y %H:%M", "--pretty=%h|%ad|%s", "--", "js/data.js")
+    items = []
+    for line in out.splitlines() if code == 0 else []:
+        h, date, msg = line.split("|", 2)
+        items.append({"hash": h, "date": date, "msg": msg, "ok": load_version(h) is not None})
+    return items
+
+
+def load_version(h):
+    if not re.fullmatch(r"[0-9a-f]{7,40}", h):
+        return None
+    code, text = git("show", f"{h}:js/data.js")
+    try:
+        marker = "const PORTFOLIO ="
+        data = json.loads(text[text.index(marker) + len(marker):].strip().rstrip(";"))
+        return data if all(k in data for k in ("perfil", "experiencia", "proyectos", "servicios", "contacto")) else None
+    except Exception:
+        return None
+
+
+def restore(h):
+    data = load_version(h)
+    if data is None:
+        raise ValueError("Esa versión no se puede restaurar (es de antes del editor).")
+    header, _ = read_data()
+    write_data(header, data)
+    update_head(data["perfil"])
+
+
 def publish(message):
     bump_version()
     log = []
@@ -207,6 +238,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, FORM.read_bytes(), "text/html")
         if self.path == "/api/data":
             return self.send(200, json.dumps(read_data()[1], ensure_ascii=False))
+        if self.path == "/api/history":
+            return self.send(200, json.dumps(history(), ensure_ascii=False))
         self.send(404, '{"error":"not found"}')
 
     def do_POST(self):
@@ -217,11 +250,14 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         if length > MAX_BODY:
             return self.send(413, '{"ok":false,"log":"Archivo demasiado grande"}')
-        if self.path not in ("/api/new-job", "/api/save"):
+        if self.path not in ("/api/new-job", "/api/save", "/api/restore"):
             return self.send(404, '{"error":"not found"}')
         try:
             f = json.loads(self.rfile.read(length) or b"{}")
-            if self.path == "/api/save":
+            if self.path == "/api/restore":
+                restore(f.get("hash", ""))
+                msg = f"Restaurar versión {f['hash']}"
+            elif self.path == "/api/save":
                 save_all(f.get("data"))
                 title, msg = None, "Actualización de contenido del portfolio"
             else:
@@ -236,9 +272,29 @@ class Handler(BaseHTTPRequestHandler):
             self.send(400, json.dumps({"ok": False, "log": f"Error: {e}"}, ensure_ascii=False))
 
 
+class Server(ThreadingHTTPServer):
+    # Fail if the port is taken, so two editors never run (and write) at the same time
+    allow_reuse_address = False
+
+    def server_bind(self):
+        import socket
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    global PORT
+    if "--port" in sys.argv:
+        PORT = int(sys.argv[sys.argv.index("--port") + 1])
     url = f"http://127.0.0.1:{PORT}/"
+    try:
+        srv = Server(("127.0.0.1", PORT), Handler)
+    except OSError:
+        print(f"El editor ya está abierto: {url}")
+        if "--no-browser" not in sys.argv:
+            webbrowser.open(url)
+        return
     print(f"Editor abierto en {url}  (cierra esta ventana para salir)")
     if "--no-browser" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()

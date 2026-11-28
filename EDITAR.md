@@ -26,6 +26,12 @@ En el mismo editor (`editar.bat`), la pestaña **Editar todo** muestra todas las
 
 Se calculan solos: años de experiencia (desde "Inicio de tu carrera"), número de proyectos, países y, en los textos de "Sobre mí", `{años}`, `{proyectos}` y `{clientes}`.
 
+## Deshacer un error: pestaña "Historial / deshacer"
+
+Muestra tus últimas publicaciones. Pulsa **↩ Volver a esta versión** en la versión anterior al error y la web vuelve a como estaba (se publica sola). No se pierde nada: lo deshecho queda en el historial y también puedes volver a ello.
+
+También puedes quitar un elemento concreto desde **Editar todo** (`✕ Quitar`). Si quitas el puesto actual a mano, recuerda dejar vacío el campo "Hasta" del puesto anterior para que vuelva a ser el actual; con el Historial eso se hace solo.
+
 ## Otros cambios
 
 - **Corregir un texto a mano:** `js/data.js` (formato JSON: claves y textos entre comillas dobles, comas entre elementos). Luego `publicar.bat`.

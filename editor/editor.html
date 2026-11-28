@@ -57,7 +57,18 @@
   <nav class="tabs">
     <button type="button" class="tab active" data-tab="new">🆕 Nuevo puesto</button>
     <button type="button" class="tab" data-tab="all">✏️ Editar todo</button>
+    <button type="button" class="tab" data-tab="hist">🕘 Historial / deshacer</button>
   </nav>
+
+  <div id="tab-hist" hidden>
+    <section class="card">
+      <h2>🕘 Versiones publicadas</h2>
+      <p class="muted">Cada vez que publicas se guarda una versión. Si te equivocas (por ejemplo, añadiste un puesto por error), pulsa <b>Volver a esta versión</b> en la versión anterior al error: la web queda como estaba y se publica. Nada se pierde: el cambio deshecho sigue en el historial y también puedes volver a él.</p>
+      <div id="hist-list" class="muted">Cargando…</div>
+      <p id="hist-status" class="muted"></p>
+      <pre id="hist-log" hidden></pre>
+    </section>
+  </div>
 
   <div id="tab-all" hidden>
     <p class="muted">Aquí está <b>todo el contenido de la web</b>. Corrige lo que quieras y pulsa <b>Guardar</b>. Usa <code>**texto**</code> para negrita. Si dejas vacío el campo en inglés, se usa el español. En los textos de "Sobre mí" puedes usar <code>{años}</code>, <code>{proyectos}</code> y <code>{clientes}</code>: se calculan solos.</p>
@@ -217,8 +228,38 @@ document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () 
   document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
   $("#tab-new").hidden = t.dataset.tab !== "new";
   $("#tab-all").hidden = t.dataset.tab !== "all";
+  $("#tab-hist").hidden = t.dataset.tab !== "hist";
   if (t.dataset.tab === "all") loadAll();
+  if (t.dataset.tab === "hist") loadHistory();
 }));
+
+async function loadHistory() {
+  const list = await (await fetch("/api/history")).json();
+  const box = $("#hist-list"); box.replaceChildren();
+  list.forEach((v, i) => {
+    const row = mk("div", "item");
+    const info = mk("div"); info.append(mk("b", null, v.date + "  "), mk("span", null, v.msg));
+    if (i === 0) info.append(mk("span", "ok", "  ← versión actual"));
+    row.append(info);
+    if (i > 0 && v.ok) {
+      const b = mk("button", "mini add", "↩ Volver a esta versión"); b.type = "button";
+      b.onclick = () => restoreVersion(v);
+      row.append(b);
+    } else if (i > 0) row.append(mk("small", null, "(versión antigua, anterior al editor: no restaurable)"));
+    box.append(row);
+  });
+}
+
+async function restoreVersion(v) {
+  if (!confirm(`La web volverá a como estaba el ${v.date}:\n"${v.msg}"\n\nSe publicará en GitHub. ¿Continuar?`)) return;
+  $("#hist-status").textContent = "Restaurando y publicando…"; $("#hist-log").hidden = true;
+  try {
+    const res = await (await fetch("/api/restore", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hash: v.hash }) })).json();
+    $("#hist-log").textContent = res.log; $("#hist-log").hidden = false;
+    $("#hist-status").innerHTML = res.ok ? '<span class="ok">✓ Versión restaurada y publicada.</span> En 1-2 minutos se verá en tu web.' : '<span class="err">✗ No se pudo restaurar.</span>';
+    loadHistory(); loadCurrent();
+  } catch { $("#hist-status").innerHTML = '<span class="err">✗ No hay conexión con el editor.</span>'; }
+}
 
 // Fields kept as-is (no translation, no formatting)
 const RAW = new Set(["logo", "enlace", "bandera", "email", "linkedin", "whatsapp", "icono", "desde", "hasta", "inicioCarrera"]);
