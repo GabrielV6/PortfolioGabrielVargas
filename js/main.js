@@ -115,7 +115,7 @@ function renderContent() {
     <li class="timeline__item ${rv} ${e.destacado ? "highlight" : ""}">
       <div class="timeline__meta">${tr(e.desde)} — ${e.hasta ? tr(e.hasta) : L.present}${e.lugar ? ` · ${tr(e.lugar)}` : ""}</div>
       <div class="timeline__head">
-        ${e.logo ? `<img class="company-logo" src="${esc(e.logo)}?v=202611282304" alt="${esc(tr(e.empresa))}" width="44" height="44" />` : `<span class="company-logo company-logo--text">${esc(tr(e.empresa).charAt(0))}</span>`}
+        ${e.logo ? `<img class="company-logo" src="${esc(e.logo)}" alt="${esc(tr(e.empresa))}" width="44" height="44" />` : `<span class="company-logo company-logo--text">${esc(tr(e.empresa).charAt(0))}</span>`}
         <h3>${tr(e.cargo)} · <span class="${e.destacado ? "accent" : ""}">${tr(e.empresa)}</span></h3>
       </div>
       ${e.proyecto ? `<p class="timeline__project">${tr(e.proyecto)}</p>` : ""}
