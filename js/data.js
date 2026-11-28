@@ -18,13 +18,10 @@ const PORTFOLIO = {
       "es": "Consultor SAP IS-U con visión <strong>end-to-end</strong> del negocio Utilities (luz, agua y gas). Combino conocimiento funcional, técnico y de procesos para diseñar soluciones que conectan sistemas, equipos y negocio. Actualmente en la implementación de S/4HANA Utilities para <strong>Naturgy Industrial</strong>.",
       "en": "SAP IS-U consultant with an <strong>end-to-end</strong> view of the Utilities business (power, water and gas). I combine functional, technical and process knowledge to design solutions that connect systems, teams and business. Currently working on the S/4HANA Utilities implementation for <strong>Naturgy Industrial</strong>."
     },
-    "inicioCarrera": [
-      2021,
-      3
-    ],
+    "inicioCarrera": "03/2021",
     "sobreMi": {
-      "es": "Soy <strong>Senior Consultant SAP IS-U</strong> con más de {años} años de experiencia en proyectos de implementación, AMS y evolutivos para compañías de Utilities en España y LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia y ESSBIO).",
-      "en": "I'm a <strong>Senior SAP IS-U Consultant</strong> with over {años} years of experience in implementation, AMS and enhancement projects for Utilities companies in Spain and LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia and ESSBIO)."
+      "es": "Soy <strong>Senior Consultant SAP IS-U</strong> con más de {años} años de experiencia en proyectos de implementación, AMS y evolutivos para compañías de Utilities en España y LATAM ({clientes}).",
+      "en": "I'm a <strong>Senior SAP IS-U Consultant</strong> with over {años} years of experience in implementation, AMS and enhancement projects for Utilities companies in Spain and LATAM ({clientes})."
     },
     "etiquetas": [
       "SAP IS-U",
@@ -33,7 +30,11 @@ const PORTFOLIO = {
       "DM",
       "EDM",
       "B&amp;I"
-    ]
+    ],
+    "sobreMi2": {
+      "es": "Me especializo en los módulos <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> y Seguridad, combinando la visión funcional con un perfil técnico: <strong>leo y analizo código ABAP y realizo debugging</strong> para diagnosticar incidencias en profundidad y definir soluciones precisas junto a los equipos de desarrollo. Soy Técnico Superior en Sistemas y Programación (UTN) y estoy finalizando la Licenciatura en Ciencia de Datos.",
+      "en": "I specialize in the <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> and Security modules, combining a functional view with a technical profile: <strong>I read and analyze ABAP code and perform debugging</strong> to diagnose incidents in depth and define precise solutions together with development teams. I hold a Higher Technical Degree in Systems and Programming (UTN) and I'm completing a Bachelor's in Data Science."
+    }
   },
   "experiencia": [
     {
@@ -390,5 +391,134 @@ const PORTFOLIO = {
       },
       "enlace": "https://github.com/GabrielV6/SenderosSeguros"
     }
-  ]
+  ],
+  "servicios": [
+    {
+      "icono": "⚡",
+      "titulo": {
+        "es": "Consultoría SAP IS-U",
+        "en": "SAP IS-U Consulting"
+      },
+      "texto": {
+        "es": "Análisis de procesos, diseño de soluciones y evaluación de impactos en CS, DM, EDM, B&amp;I y Seguridad. Experiencia en implementaciones, AMS y evolutivos: traduzco las necesidades del negocio en soluciones funcionales sólidas y acompaño todo el ciclo, desde el relevamiento hasta las pruebas y la puesta en producción.",
+        "en": "Process analysis, solution design and impact assessment across CS, DM, EDM, B&amp;I and Security. Experience in implementations, AMS and enhancements: I translate business needs into solid functional solutions and support the full cycle, from requirements gathering to testing and go-live."
+      }
+    },
+    {
+      "icono": "🔄",
+      "titulo": {
+        "es": "Visión E2E del negocio",
+        "en": "End-to-end business view"
+      },
+      "texto": {
+        "es": "Perfil <strong>all-around</strong> con visión del ciclo comercial completo en Salesforce y su integración con SAP IS-U y S/4HANA: gestión de datos maestros, oportunidades y ofertas, configuración de productos, contratación y activación de contratos con la distribuidora hasta su alta en SAP.",
+        "en": "<strong>All-around</strong> profile with a view of the full commercial cycle in Salesforce and its integration with SAP IS-U and S/4HANA: master data management, opportunities and quotes, product configuration, contracting and contract activation with the distribution operator through to creation in SAP."
+      }
+    },
+    {
+      "icono": "🧩",
+      "titulo": {
+        "es": "Desarrollo &amp; Integración",
+        "en": "Development &amp; Integration"
+      },
+      "texto": {
+        "es": "Habilidades en desarrollo back-end con .NET y Java, bases de datos SQL Server y PostgreSQL, e integraciones SOAP/REST probadas con SoapUI y Postman.",
+        "en": "Skills in back-end development with .NET and Java, SQL Server and PostgreSQL databases, and SOAP/REST integrations tested with SoapUI and Postman."
+      }
+    }
+  ],
+  "habilidades": [
+    {
+      "titulo": "SAP",
+      "etiquetas": [
+        "SAP IS-U",
+        "S/4HANA",
+        "CS",
+        "DM",
+        "EDM",
+        "B&amp;I",
+        "BIIN",
+        "Salesforce ↔ SAP",
+        {
+          "es": "Seguridad",
+          "en": "Security"
+        },
+        "ABAP (debugging)"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Desarrollo",
+        "en": "Development"
+      },
+      "etiquetas": [
+        "C# / .NET",
+        "Java",
+        "C/C++",
+        "SQL Server",
+        "PostgreSQL",
+        "MySQL"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Herramientas",
+        "en": "Tools"
+      },
+      "etiquetas": [
+        "SoapUI",
+        "Postman",
+        "GitHub",
+        "Visual Studio Code",
+        "Jira",
+        "ServiceNow",
+        "MS Project",
+        "MS Office"
+      ]
+    }
+  ],
+  "educacion": [
+    {
+      "titulo": {
+        "es": "Licenciatura en Ciencia de Datos",
+        "en": "Bachelor's in Data Science"
+      },
+      "detalle": {
+        "es": "Universidad del Gran Rosario · 2024 — Presente (defensa de tesis)",
+        "en": "Universidad del Gran Rosario · 2024 — Present (thesis defense)"
+      }
+    },
+    {
+      "titulo": {
+        "es": "Técnico Superior en Sistemas y Programación",
+        "en": "Higher Technical Degree in Systems and Programming"
+      },
+      "detalle": "UTN — FRGP · 2021 — 2024"
+    }
+  ],
+  "idiomas": {
+    "es": "Español (nativo) · Inglés (intermedio)",
+    "en": "Spanish (native) · English (intermediate)"
+  },
+  "contacto": {
+    "intro": {
+      "es": "¿Tienes un proyecto SAP IS-U / S/4HANA o una oportunidad laboral? Escríbeme y el mensaje me llegará directamente al correo.",
+      "en": "Do you have an SAP IS-U / S/4HANA project or a job opportunity? Send me a message and it will go straight to my inbox."
+    },
+    "ubicacion": {
+      "es": "Madrid, España",
+      "en": "Madrid, Spain"
+    },
+    "email": "ecgabrielec@hotmail.com",
+    "linkedin": "https://www.linkedin.com/in/gabriel6v97/",
+    "whatsapp": "https://wa.me/qr/ESZJXPJWN57KC1",
+    "whatsappTexto": {
+      "es": "Escríbeme por WhatsApp",
+      "en": "Message me on WhatsApp"
+    },
+    "nota": {
+      "es": "Respondo normalmente en menos de 24 horas.",
+      "en": "I usually reply within 24 hours."
+    }
+  }
 };

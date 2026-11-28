@@ -108,6 +108,9 @@ def apply_new_job(f):
     es_t, en_t = lines(f.get("tareas_es")), lines(f.get("tareas_en"))
     job["tareas"] = [bi(t, en_t[i] if i < len(en_t) else "") for i, t in enumerate(es_t)]
     exp.insert(0, job)
+    # The job location is also where you are now (contact section)
+    if job["lugar"]:
+        data.setdefault("contacto", {})["ubicacion"] = job["lugar"]
 
     perfil["puesto"] = rich(f["cargo"])
     perfil["empresa"] = rich(f["empresa"])
@@ -158,6 +161,24 @@ def update_head(perfil):
     INDEX.write_text(text, encoding="utf-8", newline="\n")
 
 
+def save_all(new):
+    """Replace the whole content (from the "Editar todo" tab) after a basic sanity check."""
+    if not isinstance(new, dict) or not isinstance(new.get("perfil"), dict):
+        raise ValueError("Datos no válidos.")
+    for key in ("experiencia", "proyectos"):
+        if not isinstance(new.get(key), list):
+            raise ValueError(f"Falta la sección {key}.")
+    for e in new["experiencia"]:
+        for k in ("desde", "hasta"):
+            if e.get(k) and not re.fullmatch(r"\d{2}/\d{4}", e[k]):
+                raise ValueError(f"Fecha no válida en experiencia ({e[k]}). Usa el formato MM/AAAA, por ejemplo 12/2026.")
+    if new["perfil"].get("inicioCarrera") and not re.fullmatch(r"\d{2}/\d{4}", new["perfil"]["inicioCarrera"]):
+        raise ValueError("El inicio de carrera debe tener el formato MM/AAAA.")
+    header, _ = read_data()
+    write_data(header, new)
+    update_head(new["perfil"])
+
+
 def publish(message):
     bump_version()
     log = []
@@ -196,15 +217,20 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         if length > MAX_BODY:
             return self.send(413, '{"ok":false,"log":"Archivo demasiado grande"}')
-        if self.path != "/api/new-job":
+        if self.path not in ("/api/new-job", "/api/save"):
             return self.send(404, '{"error":"not found"}')
         try:
             f = json.loads(self.rfile.read(length) or b"{}")
-            title = apply_new_job(f)
+            if self.path == "/api/save":
+                save_all(f.get("data"))
+                title, msg = None, "Actualización de contenido del portfolio"
+            else:
+                title = apply_new_job(f)
+                msg = f"Nuevo puesto: {title}"
             if f.get("no_push"):
                 ok, log = True, "Guardado en tu ordenador (sin publicar). Usa publicar.bat cuando quieras subirlo."
             else:
-                ok, log = publish(f"Nuevo puesto: {title}")
+                ok, log = publish(msg)
             self.send(200, json.dumps({"ok": ok, "log": log}, ensure_ascii=False))
         except Exception as e:  # report any problem back to the form
             self.send(400, json.dumps({"ok": False, "log": f"Error: {e}"}, ensure_ascii=False))

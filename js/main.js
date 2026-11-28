@@ -1,7 +1,7 @@
 // Contact form delivery via FormSubmit (https://formsubmit.co) — free, no backend needed.
 // The first message triggers an activation email to this address; after confirming it,
 // FormSubmit gives you a random alias you can paste here to hide your real email.
-const CONTACT_EMAIL = "ecgabrielec@hotmail.com";
+const CONTACT_EMAIL = PORTFOLIO.contacto.email;
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 // ---------- i18n ----------
@@ -19,32 +19,12 @@ const EN = {
   "stats.projects": "Projects",
   "stats.countries": "Countries",
   "about.title": "About me",
-  "about.p2": "I specialize in the <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> and Security modules, combining a functional view with a technical profile: <strong>I read and analyze ABAP code and perform debugging</strong> to diagnose incidents in depth and define precise solutions together with development teams. I hold a Higher Technical Degree in Systems and Programming (UTN) and I'm completing a Bachelor's in Data Science.",
   "svc.title": "What I bring",
-  "svc.1.t": "SAP IS-U Consulting",
-  "svc.1.d": "Process analysis, solution design and impact assessment across CS, DM, EDM, B&amp;I and Security. Experience in implementations, AMS and enhancements: I translate business needs into solid functional solutions and support the full cycle, from requirements gathering to testing and go-live.",
-  "svc.2.t": "End-to-end business view",
-  "svc.2.d": "<strong>All-around</strong> profile with a view of the full commercial cycle in Salesforce and its integration with SAP IS-U and S/4HANA: master data management, opportunities and quotes, product configuration, contracting and contract activation with the distribution operator through to creation in SAP.",
-  "svc.3.t": "Development &amp; Integration",
-  "svc.3.d": "Skills in back-end development with .NET and Java, SQL Server and PostgreSQL databases, and SOAP/REST integrations tested with SoapUI and Postman.",
   "exp.title": "Experience",
   "proj.title": "Projects",
-  "c.spain": "Spain",
   "skills.title": "Skills &amp; Education",
-  "skills.dev": "Development",
-  "skills.tools": "Tools",
-  "skills.edu": "Education",
-  "edu.1": "<strong>Bachelor's in Data Science</strong><br />Universidad del Gran Rosario · 2024 — Present (thesis defense)",
-  "edu.2": "<strong>Higher Technical Degree in Systems and Programming</strong><br />UTN — FRGP · 2021 — 2024",
-  "skills.lang": "Languages",
-  "skills.langs": "Spanish (native) · English (intermediate)",
-  "chip.security": "Security",
   "contact.title": "Contact",
-  "contact.intro": "Do you have an SAP IS-U / S/4HANA project or a job opportunity? Send me a message and it will go straight to my inbox.",
   "contact.heading": "Let's talk",
-  "contact.loc": "Location",
-  "contact.wa": "Message me on WhatsApp",
-  "contact.note": "I usually reply within 24 hours.",
   "form.name": "Name",
   "form.subject": "Subject",
   "form.message": "Message",
@@ -87,8 +67,8 @@ let lang = ["es", "en"].includes(urlLang) ? urlLang : localStorage.getItem("lang
 
 // ---------- Content from js/data.js ----------
 const LABELS = {
-  es: { present: "Presente", featured: "Destacado", github: "Ver en GitHub →", link: "Ver proyecto →" },
-  en: { present: "Present", featured: "Featured", github: "View on GitHub →", link: "View project →" },
+  es: { present: "Presente", featured: "Destacado", github: "Ver en GitHub →", link: "Ver proyecto →", edu: "Educación", langs: "Idiomas", loc: "Ubicación", and: "y" },
+  en: { present: "Present", featured: "Featured", github: "View on GitHub →", link: "View project →", edu: "Education", langs: "Languages", loc: "Location", and: "and" },
 };
 // Text fields in data.js are either "plain text" or { es: "...", en: "..." }
 const tr = (v) => (v == null ? "" : typeof v === "string" ? v : v[lang] ?? v.es ?? "");
@@ -136,14 +116,40 @@ function renderContent() {
     </article>`;
   }).join("");
 
-  const [y, m] = perfil.inicioCarrera || [2021, 1];
+  // Automatic figures: years since career start, number of projects, countries and client names
+  const [m, y] = String(perfil.inicioCarrera || "01/2021").split("/").map(Number);
   const years = Math.floor((Date.now() - new Date(y, m - 1, 1)) / (365.25 * 24 * 3600 * 1000));
+  const plain = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+  const clientList = [...new Set(proyectos.filter((p) => p.empresa).map((p) => plain(tr(p.nombre)).split(" · ")[0]))];
+  const clients = clientList.length > 1 ? `${clientList.slice(0, -1).join(", ")} ${L.and} ${clientList.at(-1)}` : clientList.join("");
+  const fill = (s) => tr(s).replace(/\{años\}/g, years).replace(/\{proyectos\}/g, proyectos.length).replace(/\{clientes\}/g, esc(clients));
   document.getElementById("years").textContent = `${years}+`;
-  document.getElementById("about-p1").innerHTML = tr(perfil.sobreMi).replace(/\{años\}/g, years);
+  document.getElementById("about-p1").innerHTML = fill(perfil.sobreMi);
+  document.getElementById("about-p2").innerHTML = fill(perfil.sobreMi2);
   document.getElementById("hero-badges").innerHTML = (perfil.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("");
 
+  const { servicios = [], habilidades = [], educacion = [], idiomas, contacto = {} } = PORTFOLIO;
+  document.getElementById("services").innerHTML = servicios.map((s) => `
+    <article class="card"><div class="card__icon">${esc(s.icono || "")}</div><h3>${tr(s.titulo)}</h3><p>${tr(s.texto)}</p></article>`).join("");
+  document.getElementById("skills").innerHTML = habilidades.map((g) => `
+    <div class="card"><h3>${tr(g.titulo)}</h3><div class="chips">${(g.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("")}</div></div>`).join("") + `
+    <div class="card"><h3>${L.edu}</h3>
+      <ul class="edu">${educacion.map((e) => `<li><strong>${tr(e.titulo)}</strong><br />${tr(e.detalle)}</li>`).join("")}</ul>
+      ${idiomas ? `<h3>${L.langs}</h3><p>${tr(idiomas)}</p>` : ""}</div>`;
+
+  const c = contacto;
+  document.getElementById("contact-intro").innerHTML = tr(c.intro);
+  document.getElementById("contact-note").innerHTML = tr(c.nota);
+  const row = (icon, label, body) => `<li><span class="contact__icon">${icon}</span><div><small>${label}</small>${body}</div></li>`;
+  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  document.getElementById("contact-list").innerHTML = [
+    c.ubicacion && row("📍", L.loc, tr(c.ubicacion)),
+    c.email && row("✉️", "Email", `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`),
+    c.linkedin && row("💼", "LinkedIn", ext(c.linkedin, esc(c.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")))),
+    c.whatsapp && row("💬", "WhatsApp", ext(c.whatsapp, tr(c.whatsappTexto) || "WhatsApp")),
+  ].filter(Boolean).join("");
+
   // Tab title, description and footer follow the current job
-  const plain = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
   const role = [perfil.puesto, perfil.empresa].map((v) => plain(tr(v))).filter(Boolean).join(" · ");
   document.title = `Gabriel Vargas | ${role}`;
   document.querySelector('meta[name="description"]').content = `Gabriel Vargas · ${role} · ${plain(tr(perfil.titulo))}`;

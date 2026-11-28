@@ -20,12 +20,17 @@ Qué hace automáticamente:
 
 Si marcas **"Solo guardar en mi ordenador"**, no publica: revisa con doble clic en `index.html` y publica después con `publicar.bat`.
 
+## Corregir cualquier texto: pestaña "Editar todo"
+
+En el mismo editor (`editar.bat`), la pestaña **Editar todo** muestra todas las secciones de la web: cabecera, experiencia, proyectos, "Qué aporto", habilidades, educación, idiomas y contacto. Puedes corregir textos, añadir o quitar elementos (`+ Añadir`, `✕ Quitar`) y reordenarlos (`↑ ↓`). Luego pulsa **Guardar y publicar**.
+
+Se calculan solos: años de experiencia (desde "Inicio de tu carrera"), número de proyectos, países y, en los textos de "Sobre mí", `{años}`, `{proyectos}` y `{clientes}`.
+
 ## Otros cambios
 
 - **Corregir un texto a mano:** `js/data.js` (formato JSON: claves y textos entre comillas dobles, comas entre elementos). Luego `publicar.bat`.
 - **CV:** reemplaza `assets/GabrielVargas_CV.pdf` (mismo nombre) y ejecuta `publicar.bat`.
 - **Foto:** reemplaza `assets/profile.jpg`.
-- **"Sobre mí", "Qué aporto", "Habilidades" y "Contacto":** el español está en `index.html` y el inglés en `js/main.js` (objeto `EN`).
 
 > Si una sección aparece vacía tras editar `data.js` a mano, falta una coma o unas comillas. Pulsa F12 → *Console* para ver el error.
 

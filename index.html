@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=202611282319" />
+  <link rel="stylesheet" href="css/styles.css?v=202611282328" />
 </head>
 <body>
   <header class="nav" id="top">
@@ -86,30 +86,9 @@
         <h2 class="section__title reveal" data-i18n="about.title">Sobre mí</h2>
         <div class="about reveal">
           <p id="about-p1"></p>
-          <p data-i18n="about.p2">
-            Me especializo en los módulos <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> y Seguridad,
-            combinando la visión funcional con un perfil técnico: <strong>leo y analizo código ABAP y realizo debugging</strong>
-            para diagnosticar incidencias en profundidad y definir soluciones precisas junto a los equipos de desarrollo.
-            Soy Técnico Superior en Sistemas y Programación (UTN) y estoy finalizando la Licenciatura en Ciencia de Datos.
-          </p>
+          <p id="about-p2"></p>
           <h3 class="services__title" data-i18n="svc.title">Qué aporto</h3>
-          <div class="services">
-            <article class="card">
-              <div class="card__icon">⚡</div>
-              <h3 data-i18n="svc.1.t">Consultoría SAP IS-U</h3>
-              <p data-i18n="svc.1.d">Análisis de procesos, diseño de soluciones y evaluación de impactos en CS, DM, EDM, B&amp;I y Seguridad. Experiencia en implementaciones, AMS y evolutivos: traduzco las necesidades del negocio en soluciones funcionales sólidas y acompaño todo el ciclo, desde el relevamiento hasta las pruebas y la puesta en producción.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon">🔄</div>
-              <h3 data-i18n="svc.2.t">Visión E2E del negocio</h3>
-              <p data-i18n="svc.2.d">Perfil <strong>all-around</strong> con visión del ciclo comercial completo en Salesforce y su integración con SAP IS-U y S/4HANA: gestión de datos maestros, oportunidades y ofertas, configuración de productos, contratación y activación de contratos con la distribuidora hasta su alta en SAP.</p>
-            </article>
-            <article class="card">
-              <div class="card__icon">🧩</div>
-              <h3 data-i18n="svc.3.t">Desarrollo &amp; Integración</h3>
-              <p data-i18n="svc.3.d">Habilidades en desarrollo back-end con .NET y Java, bases de datos SQL Server y PostgreSQL, e integraciones SOAP/REST probadas con SoapUI y Postman.</p>
-            </article>
-          </div>
+          <div class="services" id="services"></div>
         </div>
       </div>
     </section>
@@ -136,29 +115,7 @@
     <section id="habilidades" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal" data-i18n="skills.title">Habilidades &amp; Formación</h2>
-        <div class="skills reveal">
-          <div class="card">
-            <h3>SAP</h3>
-            <div class="chips"><span>SAP IS-U</span><span>S/4HANA</span><span>CS</span><span>DM</span><span>EDM</span><span>B&amp;I</span><span>BIIN</span><span>Salesforce ↔ SAP</span><span data-i18n="chip.security">Seguridad</span><span>ABAP (debugging)</span></div>
-          </div>
-          <div class="card">
-            <h3 data-i18n="skills.dev">Desarrollo</h3>
-            <div class="chips"><span>C# / .NET</span><span>Java</span><span>C/C++</span><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span></div>
-          </div>
-          <div class="card">
-            <h3 data-i18n="skills.tools">Herramientas</h3>
-            <div class="chips"><span>SoapUI</span><span>Postman</span><span>GitHub</span><span>Visual Studio Code</span><span>Jira</span><span>ServiceNow</span><span>MS Project</span><span>MS Office</span></div>
-          </div>
-          <div class="card">
-            <h3 data-i18n="skills.edu">Educación</h3>
-            <ul class="edu">
-              <li data-i18n="edu.1"><strong>Licenciatura en Ciencia de Datos</strong><br />Universidad del Gran Rosario · 2024 — Presente (defensa de tesis)</li>
-              <li data-i18n="edu.2"><strong>Técnico Superior en Sistemas y Programación</strong><br />UTN — FRGP · 2021 — 2024</li>
-            </ul>
-            <h3 data-i18n="skills.lang">Idiomas</h3>
-            <p data-i18n="skills.langs">Español (nativo) · Inglés (intermedio)</p>
-          </div>
-        </div>
+        <div class="skills reveal" id="skills"></div>
       </div>
     </section>
 
@@ -169,14 +126,9 @@
         <div class="contact reveal">
           <div class="contact__info card">
             <h3 data-i18n="contact.heading">Hablemos</h3>
-            <p data-i18n="contact.intro">¿Tienes un proyecto SAP IS-U / S/4HANA o una oportunidad laboral? Escríbeme y el mensaje me llegará directamente al correo.</p>
-            <ul class="contact__list">
-              <li><span class="contact__icon">📍</span><div><small data-i18n="contact.loc">Ubicación</small>Madrid, <span data-i18n="c.spain">España</span></div></li>
-              <li><span class="contact__icon">✉️</span><div><small>Email</small><a href="mailto:ecgabrielec@hotmail.com">ecgabrielec@hotmail.com</a></div></li>
-              <li><span class="contact__icon">💼</span><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/gabriel6v97/" target="_blank" rel="noopener">linkedin.com/in/gabriel6v97</a></div></li>
-              <li><span class="contact__icon">💬</span><div><small>WhatsApp</small><a href="https://wa.me/qr/ESZJXPJWN57KC1" target="_blank" rel="noopener" data-i18n="contact.wa">Escríbeme por WhatsApp</a></div></li>
-            </ul>
-            <p class="contact__note" data-i18n="contact.note">Respondo normalmente en menos de 24 horas.</p>
+            <p id="contact-intro"></p>
+            <ul class="contact__list" id="contact-list"></ul>
+            <p class="contact__note" id="contact-note"></p>
           </div>
           <form id="contact-form" class="contact__form glass" novalidate>
             <label><span data-i18n="form.name">Nombre</span><input type="text" name="name" required maxlength="100" autocomplete="name" /></label>
@@ -197,7 +149,7 @@
     <div class="container">© <span id="year"></span> Gabriel Vargas · <span id="footer-role"></span></div>
   </footer>
 
-  <script src="js/data.js?v=202611282319"></script>
-  <script src="js/main.js?v=202611282319"></script>
+  <script src="js/data.js?v=202611282328"></script>
+  <script src="js/main.js?v=202611282328"></script>
 </body>
 </html>
