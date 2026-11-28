@@ -117,6 +117,10 @@ def apply_new_job(f):
         perfil["titulo"] = bi(f["titulo_es"], f.get("titulo_en"))
     if (f.get("resumen_es") or "").strip():
         perfil["resumen"] = bi(f["resumen_es"], f.get("resumen_en"))
+    if (f.get("sobremi_es") or "").strip():
+        perfil["sobreMi"] = bi(f["sobremi_es"], f.get("sobremi_en"))
+    if (f.get("etiquetas_perfil") or "").strip():
+        perfil["etiquetas"] = [rich(t) for t in f["etiquetas_perfil"].split(",") if t.strip()]
 
     if (f.get("proy_nombre") or "").strip():
         for p in data["proyectos"]:
@@ -132,7 +136,26 @@ def apply_new_job(f):
         })
 
     write_data(header, data)
+    update_head(perfil)
     return html.unescape(f"{f['cargo'].strip()} · {f['empresa'].strip()}")
+
+
+def es_text(v):
+    v = v if isinstance(v, str) else (v or {}).get("es", "")
+    return html.unescape(re.sub(r"<[^>]+>", "", v))
+
+
+def update_head(perfil):
+    """Keep <title> and link-preview metadata (LinkedIn/WhatsApp) in sync with the current job."""
+    role = " · ".join(x for x in (es_text(perfil.get("puesto")), es_text(perfil.get("empresa"))) if x)
+    desc = f"Gabriel Vargas · {role} · {es_text(perfil.get('titulo'))}"
+    attr = lambda s: html.escape(s, quote=True)
+    text = INDEX.read_text(encoding="utf-8")
+    text = re.sub(r"<title>.*?</title>", f"<title>Gabriel Vargas | {html.escape(role)}</title>", text, count=1)
+    text = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + attr(desc), text, count=1)
+    text = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + attr(f"Gabriel Vargas | {role}"), text, count=1)
+    text = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + attr(desc), text, count=1)
+    INDEX.write_text(text, encoding="utf-8", newline="\n")
 
 
 def publish(message):

@@ -19,7 +19,6 @@ const EN = {
   "stats.projects": "Projects",
   "stats.countries": "Countries",
   "about.title": "About me",
-  "about.p1": "I'm a <strong>Senior SAP IS-U Consultant</strong> with over five years of experience in implementation, AMS and enhancement projects for Utilities companies in Spain and LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia and ESSBIO).",
   "about.p2": "I specialize in the <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> and Security modules, combining a functional view with a technical profile: <strong>I read and analyze ABAP code and perform debugging</strong> to diagnose incidents in depth and define precise solutions together with development teams. I hold a Higher Technical Degree in Systems and Programming (UTN) and I'm completing a Bachelor's in Data Science.",
   "svc.title": "What I bring",
   "svc.1.t": "SAP IS-U Consulting",
@@ -53,8 +52,6 @@ const EN = {
 };
 const UI = {
   es: {
-    title: "Gabriel Vargas | Senior Consultant SAP IS-U",
-    desc: "Gabriel Vargas - Senior Consultant SAP IS-U / S/4HANA Utilities en Deloitte. Experiencia en CS, DM, EDM, Billing & Invoicing, .NET, Java y SQL.",
     themeToLight: "Cambiar a modo claro",
     themeToDark: "Cambiar a modo oscuro",
     langLabel: "Change language to English",
@@ -67,8 +64,6 @@ const UI = {
     err: `No se pudo enviar. Escríbeme a ${CONTACT_EMAIL}`,
   },
   en: {
-    title: "Gabriel Vargas | Senior SAP IS-U Consultant",
-    desc: "Gabriel Vargas - Senior SAP IS-U / S/4HANA Utilities Consultant at Deloitte. Experience in CS, DM, EDM, Billing & Invoicing, .NET, Java and SQL.",
     themeToLight: "Switch to light mode",
     themeToDark: "Switch to dark mode",
     langLabel: "Cambiar idioma a español",
@@ -144,6 +139,15 @@ function renderContent() {
   const [y, m] = perfil.inicioCarrera || [2021, 1];
   const years = Math.floor((Date.now() - new Date(y, m - 1, 1)) / (365.25 * 24 * 3600 * 1000));
   document.getElementById("years").textContent = `${years}+`;
+  document.getElementById("about-p1").innerHTML = tr(perfil.sobreMi).replace(/\{años\}/g, years);
+  document.getElementById("hero-badges").innerHTML = (perfil.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("");
+
+  // Tab title, description and footer follow the current job
+  const plain = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent; };
+  const role = [perfil.puesto, perfil.empresa].map((v) => plain(tr(v))).filter(Boolean).join(" · ");
+  document.title = `Gabriel Vargas | ${role}`;
+  document.querySelector('meta[name="description"]').content = `Gabriel Vargas · ${role} · ${plain(tr(perfil.titulo))}`;
+  document.getElementById("footer-role").textContent = plain(tr(perfil.titulo));
   document.getElementById("stat-projects").textContent = proyectos.length;
   document.getElementById("stat-countries").textContent = new Set(proyectos.map((p) => p.bandera).filter(Boolean)).size;
   contentRendered = true;
@@ -158,8 +162,6 @@ function applyLang(next) {
     if (v !== undefined) el.innerHTML = v; // trusted, static strings only
   });
   document.documentElement.lang = lang;
-  document.title = UI[lang].title;
-  document.querySelector('meta[name="description"]').content = UI[lang].desc;
   const btn = document.getElementById("lang-toggle");
   btn.setAttribute("aria-label", UI[lang].langLabel);
   btn.title = UI[lang].langTitle;

@@ -6,7 +6,7 @@
 2. Rellena:
    - **Fechas:** fin del puesto actual e inicio del nuevo.
    - **Nuevo puesto:** empresa, rol, lugar, logo (opcional) y tareas (una por línea; `**texto**` = negrita).
-   - **Cabecera:** titular y resumen. El resumen viene relleno con el actual; cámbialo para que hable del nuevo puesto.
+   - **Cabecera y "Sobre mí":** ciudad, etiquetas bajo la foto, titular, resumen y primer párrafo de "Sobre mí". Vienen rellenos con lo actual; cámbialos para que hablen del nuevo puesto. Si queda alguna mención al puesto anterior, el editor te avisa antes de publicar.
    - **Proyecto destacado** (opcional): sustituye a la tarjeta grande de Proyectos.
    - Los campos en inglés son opcionales; si los dejas vacíos se usa el español.
 3. Pulsa **Actualizar y publicar**. La web se actualiza en GitHub en 1-2 minutos.
@@ -14,6 +14,7 @@
 Qué hace automáticamente:
 - Pone la fecha de fin a tu puesto actual y lo pasa a segundo plano.
 - Coloca el nuevo puesto primero en la experiencia, resaltado, y en la cabecera.
+- Actualiza el título de la pestaña, la vista previa al compartir en LinkedIn/WhatsApp y el pie de página.
 - Recalcula proyectos, países y años de experiencia.
 - Hace commit y push a GitHub.
 

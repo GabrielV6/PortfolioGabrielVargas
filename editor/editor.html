@@ -57,7 +57,6 @@
       <div class="grid">
         <label>Empresa *<input name="empresa" required placeholder="Ej: Iberdrola" /></label>
         <label>Puesto / rol *<input name="cargo" required placeholder="Ej: SAP IS-U Lead Consultant" /></label>
-        <label>Ciudad (cabecera)<input name="ciudad" placeholder="Ej: Madrid" /></label>
         <label>Logo de la empresa<input type="file" name="logo" accept="image/png,image/jpeg" /><small>Opcional. Imagen cuadrada PNG o JPG.</small></label>
         <label>Lugar (español)<input name="lugar_es" placeholder="Madrid, España" /></label>
         <label>Lugar (inglés)<input name="lugar_en" placeholder="Madrid, Spain" /></label>
@@ -71,13 +70,17 @@
     </section>
 
     <section class="card">
-      <h2>3 · Cabecera de la web</h2>
-      <p class="muted">La frase debajo de tu nombre. Viene rellena con la actual: <b>cámbiala para que hable de tu nuevo puesto</b> (por ejemplo, quita la mención a Naturgy). Si dejas el titular vacío, se mantiene.</p>
+      <h2>3 · Cabecera y "Sobre mí"</h2>
+      <p class="muted">Vienen rellenos con lo que hay ahora en la web. <b>Revísalos y quita lo que hable de tu puesto anterior</b>; si al publicar queda alguna mención, te aviso.</p>
       <div class="grid">
-        <label>Titular (español)<input name="titulo_es" placeholder="Consultor SAP IS-U &amp; S/4HANA Utilities" /></label>
-        <label>Titular (inglés)<input name="titulo_en" placeholder="SAP IS-U &amp; S/4HANA Utilities Consultant" /></label>
-        <label class="full">Descripción del rol / resumen (español)<textarea name="resumen_es" id="resumen_es" rows="4"></textarea></label>
-        <label class="full">Descripción del rol / resumen (inglés)<textarea name="resumen_en" id="resumen_en" rows="4"></textarea></label>
+        <label>Ciudad (cabecera)<input name="ciudad" id="ciudad" placeholder="Ej: Madrid" /></label>
+        <label>Etiquetas bajo tu foto<input name="etiquetas_perfil" id="etiquetas_perfil" placeholder="SAP IS-U, S/4HANA, CS" /><small>Separadas por comas.</small></label>
+        <label>Titular (español)<input name="titulo_es" id="titulo_es" /><small>También aparece en el pie de página.</small></label>
+        <label>Titular (inglés)<input name="titulo_en" id="titulo_en" /></label>
+        <label class="full">Resumen de la cabecera (español)<textarea name="resumen_es" id="resumen_es" rows="4"></textarea></label>
+        <label class="full">Resumen de la cabecera (inglés)<textarea name="resumen_en" id="resumen_en" rows="4"></textarea></label>
+        <label class="full">"Sobre mí" — primer párrafo (español)<textarea name="sobremi_es" id="sobremi_es" rows="4"></textarea><small>Escribe {años} y se sustituye solo por tus años de experiencia.</small></label>
+        <label class="full">"Sobre mí" — primer párrafo (inglés)<textarea name="sobremi_en" id="sobremi_en" rows="4"></textarea></label>
       </div>
     </section>
 
@@ -119,11 +122,18 @@ async function loadCurrent() {
   p.textContent = `${plain(tr(cur.cargo))} · ${plain(tr(cur.empresa))} — desde ${cur.desde}${cur.hasta ? " hasta " + cur.hasta : " (actual)"}`;
   $("#current").append(p);
   $("#fin").required = !cur.hasta;
-  // Pre-fill the summary so it can be edited instead of written from scratch (keeps bold as **text**)
-  const r = data.perfil.resumen;
+  // Pre-fill with what the website shows now so it can be edited instead of written from scratch (bold kept as **text**)
   const md = (h) => plain((h || "").replace(/<strong>(.*?)<\/strong>/g, "**$1**"));
-  $("#resumen_es").value = md(typeof r === "string" ? r : r.es);
-  $("#resumen_en").value = md(typeof r === "string" ? r : r.en);
+  const fill = (id, v, lang) => { $(id).value = md(typeof v === "string" ? v : (v || {})[lang]); };
+  const pf = data.perfil;
+  fill("#resumen_es", pf.resumen, "es"); fill("#resumen_en", pf.resumen, "en");
+  fill("#titulo_es", pf.titulo, "es"); fill("#titulo_en", pf.titulo, "en");
+  fill("#sobremi_es", pf.sobreMi, "es"); fill("#sobremi_en", pf.sobreMi, "en");
+  $("#ciudad").value = plain(tr(pf.ciudad));
+  $("#etiquetas_perfil").value = (pf.etiquetas || []).map((t) => plain(tr(t))).join(", ");
+  // Names of the previous job, used to warn if they are left in the texts
+  window.oldNames = [cur.empresa, ...(data.proyectos.filter((p) => p.destacado).map((p) => p.nombre))]
+    .map((n) => plain(tr(n))).filter(Boolean);
 }
 
 const toB64 = (file) => new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ko; r.readAsDataURL(file); });
@@ -134,6 +144,10 @@ $("#f").addEventListener("submit", async (e) => {
   const body = Object.fromEntries([...fd].filter(([k]) => k !== "logo"));
   body.no_push = fd.has("no_push");
   const logo = fd.get("logo");
+  // Warn if texts that describe the current job still mention the previous one
+  const texts = ["titulo_es", "titulo_en", "resumen_es", "resumen_en", "sobremi_es", "sobremi_en"].map((k) => body[k] || "").join(" ").toLowerCase();
+  const left = (window.oldNames || []).filter((n) => texts.includes(n.toLowerCase()) && n.toLowerCase() !== (body.empresa || "").trim().toLowerCase());
+  if (left.length && !confirm(`Los textos de la cabecera o de "Sobre mí" todavía mencionan: ${left.join(", ")}.\n\n¿Publicar igualmente? (Pulsa Cancelar para corregirlo)`)) return;
   if (logo && logo.size) {
     if (logo.size > 2e6) { $("#status").innerHTML = '<span class="err">El logo debe pesar menos de 2 MB.</span>'; return; }
     body.logo_b64 = await toB64(logo); body.logo_type = logo.type;

@@ -1,7 +1,7 @@
 // =====================================================================
 //  CONTENIDO DEL PORTFOLIO
 // =====================================================================
-//  La forma f?cil de actualizarlo: doble clic en  editar.bat  (formulario).
+//  La forma fácil de actualizarlo: doble clic en  editar.bat  (formulario).
 //  Si prefieres editar a mano, respeta el formato JSON: claves y textos
 //  entre comillas dobles y comas entre elementos. Ver EDITAR.md
 // =====================================================================
@@ -21,6 +21,18 @@ const PORTFOLIO = {
     "inicioCarrera": [
       2021,
       3
+    ],
+    "sobreMi": {
+      "es": "Soy <strong>Senior Consultant SAP IS-U</strong> con más de {años} años de experiencia en proyectos de implementación, AMS y evolutivos para compañías de Utilities en España y LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia y ESSBIO).",
+      "en": "I'm a <strong>Senior SAP IS-U Consultant</strong> with over {años} years of experience in implementation, AMS and enhancement projects for Utilities companies in Spain and LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia and ESSBIO)."
+    },
+    "etiquetas": [
+      "SAP IS-U",
+      "S/4HANA",
+      "CS",
+      "DM",
+      "EDM",
+      "B&amp;I"
     ]
   },
   "experiencia": [
