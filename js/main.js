@@ -3,7 +3,6 @@
 // FormSubmit gives you a random alias you can paste here to hide your real email.
 const CONTACT_EMAIL = "ecgabrielec@hotmail.com";
 const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-const CAREER_START = new Date(2021, 2, 1);
 
 // ---------- i18n ----------
 // Spanish texts live in index.html and are captured at load; only English is defined here.
@@ -13,10 +12,7 @@ const EN = {
   "nav.projects": "Projects",
   "nav.skills": "Skills",
   "nav.contact": "Contact",
-  "hero.eyebrow": "Senior Consultant · Deloitte · Madrid",
   "hero.hello": "Hi, I'm",
-  "hero.role": "SAP IS-U &amp; S/4HANA Utilities Consultant",
-  "hero.lead": "I design and implement SAP solutions for the Utilities industry (power, water and gas). I'm currently working on the <strong>SAP S/4HANA Utilities</strong> implementation for <strong>Naturgy Industrial</strong> as a member of the Design Authority Board.",
   "hero.cta": "Contact me",
   "hero.cv": "Download CV",
   "stats.years": "Years of experience",
@@ -24,60 +20,26 @@ const EN = {
   "stats.countries": "Countries",
   "about.title": "About me",
   "about.p1": "I'm a <strong>Senior SAP IS-U Consultant</strong> with over five years of experience in implementation, AMS and enhancement projects for Utilities companies in Spain and LATAM (Naturgy, ENEL Argentina, ENEL Chile, ENEL Colombia and ESSBIO).",
-  "about.p2": "I specialize in the <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> and Security modules, combining a functional view with a technical background in <strong>.NET, Java, SQL and web services</strong>. I hold a University Technical Degree in Programming (UTN) and I'm completing a Bachelor's in Data Science.",
+  "about.p2": "I specialize in the <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> and Security modules, combining a functional view with a technical profile: <strong>I read and analyze ABAP code and perform debugging</strong> to diagnose incidents in depth and define precise solutions together with development teams. I hold a Higher Technical Degree in Systems and Programming (UTN) and I'm completing a Bachelor's in Data Science.",
+  "svc.title": "What I bring",
   "svc.1.t": "SAP IS-U Consulting",
-  "svc.1.d": "Process analysis, solution design and impact assessment across CS, DM, EDM, B&amp;I and Security.",
-  "svc.2.t": "S/4HANA Implementation",
-  "svc.2.d": "Design Authority, Salesforce ↔ SAP E2E testing, Switching processes, defect management and go-live.",
+  "svc.1.d": "Process analysis, solution design and impact assessment across CS, DM, EDM, B&amp;I and Security. Experience in implementations, AMS and enhancements: I translate business needs into solid functional solutions and support the full cycle, from requirements gathering to testing and go-live.",
+  "svc.2.t": "End-to-end business view",
+  "svc.2.d": "<strong>All-around</strong> profile with a view of the full commercial cycle in Salesforce and its integration with SAP IS-U and S/4HANA: master data management, opportunities and quotes, product configuration, contracting and contract activation with the distribution operator through to creation in SAP.",
   "svc.3.t": "Development &amp; Integration",
-  "svc.3.d": ".NET / Java back-end, SQL Server, PostgreSQL, SOAP/REST integrations with SoapUI and Postman.",
+  "svc.3.d": "Skills in back-end development with .NET and Java, SQL Server and PostgreSQL databases, and SOAP/REST integrations tested with SoapUI and Postman.",
   "exp.title": "Experience",
-  "exp.1.date": "02/2026 — Present",
-  "c.spain": "Spain",
-  "exp.1.project": "Project: Naturgy Industrial — SAP S/4HANA Utilities implementation",
-  "exp.1.b1": "Member of the <strong>Design Authority Board (DAB)</strong>: validating and defining functional and technical solutions.",
-  "exp.1.sf": "<strong>End-to-end (E2E) view of the business process across Salesforce and SAP IS-U</strong>: Salesforce object model, object relationships and their integration with SAP throughout the commercial lifecycle.",
-  "exp.1.sw": "<strong>Switching</strong> processes with distribution system operators (DSOs): activation requests, new connections and supplier changes, tracked end to end across Salesforce and SAP.",
-  "exp.1.b2": "Business process and functional requirements analysis.",
-  "exp.1.b3": "Impact assessment and solution definition within the SAP IS-U ecosystem.",
-  "exp.1.b4": "Coordination with functional, technical and business teams.",
-  "exp.1.b5": "End-to-end (E2E) testing, incident management and defect tracking.",
-  "exp.1.b6": "Writing and reviewing functional and technical documentation; support in design, implementation and go-live.",
-  "exp.2.b1": "Billing &amp; Invoicing (B&amp;I) functional consultant.",
-  "exp.2.b2": "Techno-functional consultant for CS | DM | EDM in the power, water and gas industry.",
-  "exp.2.b3": "Technical and functional documentation, incident resolution, enhancements and project management.",
-  "exp.3.b1": "Managed the B&amp;I and Customer Service (CS) functional desks.",
-  "exp.3.b2": "Backlog management with the client: prioritization, requirements definition and deliverable tracking.",
-  "exp.3.b3": "Resource and SLA management, strategy definition and solution analysis.",
-  "exp.4.b1": "SAP IS-U functional consultant specialized in CS, DM, EDM and Security, with S/4HANA and .NET experience.",
-  "exp.4.b2": "System integration through Web Services and SQL; support for SAP and Salesforce.",
-  "exp.4.b3": "Incident management, requirements analysis, debugging, ServiceNow and Jira (ITSM).",
-  "exp.5.b1": "SAP IS-U Consultant — CS | DM | EDM | Security.",
-  "exp.5.b2": "User support and training, incident and requirements gathering, functional documentation.",
-  "exp.5.b3": "QA tester for features developed in SAP.",
   "proj.title": "Projects",
-  "proj.featured": "Featured · Deloitte",
-  "proj.1.d": "SAP S/4HANA implementation for Naturgy's industrial business. I take part in the Design Authority Board, IS-U solution design, E2E testing and go-live, with a full view of the <strong>Salesforce ↔ SAP</strong> flow and the <strong>Switching</strong> processes with distribution operators.",
-  "proj.2.d": "Billing and customer service AMS: backlog management, SLAs and B&amp;I and CS functional desks.",
-  "proj.3.d": "Functional support, incident resolution and enhancements in CS, DM and EDM.",
-  "proj.4.d": "Functional consulting and QA for Utilities processes, integrations via Web Services.",
-  "proj.5.d": "User support, security and functional documentation.",
-  "proj.6.sector": "Water industry",
-  "proj.6.d": "SAP IS-U consulting for the water utility sector: incidents, requirements and training.",
-  "proj.7.type": ".NET / Java development",
-  "proj.7.d": "Back-end development project with a SQL database.",
-  "proj.github": "View on GitHub →",
-  "chip.security": "Security",
-  "chip.support": "Support",
-  "chip.water": "Water",
+  "c.spain": "Spain",
   "skills.title": "Skills &amp; Education",
   "skills.dev": "Development",
   "skills.tools": "Tools",
   "skills.edu": "Education",
   "edu.1": "<strong>Bachelor's in Data Science</strong><br />Universidad del Gran Rosario · 2024 — Present (thesis defense)",
-  "edu.2": "<strong>University Technical Degree in Programming</strong><br />UTN — FRGP · 2021 — 2024",
+  "edu.2": "<strong>Higher Technical Degree in Systems and Programming</strong><br />UTN — FRGP · 2021 — 2024",
   "skills.lang": "Languages",
   "skills.langs": "Spanish (native) · English (intermediate)",
+  "chip.security": "Security",
   "contact.title": "Contact",
   "contact.intro": "Do you have an SAP IS-U / S/4HANA project or a job opportunity? Send me a message and it will go straight to my inbox.",
   "form.name": "Name",
@@ -85,7 +47,6 @@ const EN = {
   "form.message": "Message",
   "form.send": "Send message",
 };
-
 const UI = {
   es: {
     title: "Gabriel Vargas | Senior Consultant SAP IS-U",
@@ -125,8 +86,65 @@ i18nEls.forEach((el) => { ES[el.dataset.i18n] ??= el.innerHTML.trim(); });
 const urlLang = new URLSearchParams(location.search).get("lang");
 let lang = ["es", "en"].includes(urlLang) ? urlLang : localStorage.getItem("lang") === "en" ? "en" : "es";
 
+// ---------- Content from js/data.js ----------
+const LABELS = {
+  es: { present: "Presente", featured: "Destacado", github: "Ver en GitHub →", link: "Ver proyecto →" },
+  en: { present: "Present", featured: "Featured", github: "View on GitHub →", link: "View project →" },
+};
+// Text fields in data.js are either "plain text" or { es: "...", en: "..." }
+const tr = (v) => (v == null ? "" : typeof v === "string" ? v : v[lang] ?? v.es ?? "");
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const flag = (code) => (code ? `<img class="flag" src="https://flagcdn.com/w40/${esc(code.toLowerCase())}.png" alt="" width="20" height="15" /> ` : "");
+let contentRendered = false;
+
+function renderContent() {
+  const L = LABELS[lang];
+  const { perfil, experiencia, proyectos } = PORTFOLIO;
+  // Content after the first render must not wait for the scroll animation again
+  const rv = contentRendered ? "reveal visible" : "reveal";
+
+  document.getElementById("hero-eyebrow").innerHTML = [perfil.puesto, perfil.empresa, perfil.ciudad].map(tr).filter(Boolean).join(" · ");
+  document.getElementById("hero-title").innerHTML = tr(perfil.titulo);
+  document.getElementById("hero-lead").innerHTML = tr(perfil.resumen);
+
+  document.getElementById("timeline").innerHTML = experiencia.map((e) => `
+    <li class="timeline__item ${rv} ${e.destacado ? "highlight" : ""}">
+      <div class="timeline__meta">${tr(e.desde)} — ${e.hasta ? tr(e.hasta) : L.present}${e.lugar ? ` · ${tr(e.lugar)}` : ""}</div>
+      <h3>${tr(e.cargo)} · <span class="${e.destacado ? "accent" : ""}">${tr(e.empresa)}</span></h3>
+      ${e.proyecto ? `<p class="timeline__project">${tr(e.proyecto)}</p>` : ""}
+      <ul>${(e.tareas || []).map((t) => `<li>${tr(t)}</li>`).join("")}</ul>
+    </li>`).join("");
+
+  document.getElementById("projects").innerHTML = proyectos.map((p) => {
+    const tag = p.destacado
+      ? `<span class="tag">${L.featured}${p.empresa ? ` · ${tr(p.empresa)}` : ""}</span>`
+      : p.empresa ? `<span class="tag tag--soft">${tr(p.empresa)}</span>` : "";
+    const link = p.enlace
+      ? `<a class="link" href="${esc(p.enlace)}" target="_blank" rel="noopener">${/github\.com/.test(p.enlace) ? L.github : L.link}</a>`
+      : "";
+    return `
+    <article class="project ${p.destacado ? "project--featured" : ""} ${rv}">
+      ${tag}
+      <h3>${tr(p.nombre)}</h3>
+      <p class="project__country">${flag(p.bandera)}${tr(p.subtitulo)}</p>
+      ${p.descripcion ? `<p>${tr(p.descripcion)}</p>` : ""}
+      ${p.tareas?.length ? `<ul class="project__tasks">${p.tareas.map((t) => `<li>${tr(t)}</li>`).join("")}</ul>` : ""}
+      ${p.etiquetas?.length ? `<div class="chips">${p.etiquetas.map((t) => `<span>${tr(t)}</span>`).join("")}</div>` : ""}
+      ${link}
+    </article>`;
+  }).join("");
+
+  const [y, m] = perfil.inicioCarrera || [2021, 1];
+  const years = Math.floor((Date.now() - new Date(y, m - 1, 1)) / (365.25 * 24 * 3600 * 1000));
+  document.getElementById("years").textContent = `${years}+`;
+  document.getElementById("stat-projects").textContent = proyectos.length;
+  document.getElementById("stat-countries").textContent = new Set(proyectos.map((p) => p.bandera).filter(Boolean)).size;
+  contentRendered = true;
+}
+
 function applyLang(next) {
   lang = next;
+  renderContent();
   const dict = lang === "en" ? EN : ES;
   i18nEls.forEach((el) => {
     const v = dict[el.dataset.i18n];
@@ -165,8 +183,6 @@ applyLang(lang);
 
 // ---------- Misc ----------
 document.getElementById("year").textContent = new Date().getFullYear();
-const years = Math.floor((Date.now() - CAREER_START) / (365.25 * 24 * 3600 * 1000));
-document.getElementById("years").textContent = `${years}+`;
 
 const toggle = document.querySelector(".nav__toggle");
 const links = document.querySelector(".nav__links");

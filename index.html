@@ -53,14 +53,11 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text reveal">
-          <p class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Senior Consultant · Deloitte · Madrid</span></p>
+          <!-- Eyebrow, title and lead are filled from js/data.js (section "perfil") -->
+          <p class="eyebrow"><span class="dot"></span> <span id="hero-eyebrow"></span></p>
           <h1><span data-i18n="hero.hello">Hola, soy</span> <span class="gradient-text">Gabriel Vargas</span></h1>
-          <h2 data-i18n="hero.role">Consultor SAP IS-U &amp; S/4HANA Utilities</h2>
-          <p class="lead" data-i18n="hero.lead">
-            Diseño e implemento soluciones SAP para el sector Utilities (luz, agua y gas).
-            Actualmente participo en la implementación de <strong>SAP S/4HANA Utilities</strong>
-            para <strong>Naturgy Industrial</strong> como miembro del Design Authority Board.
-          </p>
+          <h2 id="hero-title"></h2>
+          <p class="lead" id="hero-lead"></p>
           <div class="hero__cta">
             <a href="#contacto" class="btn" data-i18n="hero.cta">Contáctame</a>
             <a href="assets/GabrielVargas_CV.pdf" class="btn btn--ghost" download data-i18n="hero.cv">Descargar CV</a>
@@ -75,8 +72,8 @@
           <div class="avatar"><img src="assets/profile.jpg" alt="Gabriel Vargas" width="240" height="240" /></div>
           <ul class="stats">
             <li><strong id="years">5+</strong><span data-i18n="stats.years">Años de experiencia</span></li>
-            <li><strong>7+</strong><span data-i18n="stats.projects">Proyectos</span></li>
-            <li><strong>4</strong><span data-i18n="stats.countries">Países</span></li>
+            <li><strong id="stat-projects">7</strong><span data-i18n="stats.projects">Proyectos</span></li>
+            <li><strong id="stat-countries">4</strong><span data-i18n="stats.countries">Países</span></li>
           </ul>
           <div class="badges">
             <span>SAP IS-U</span><span>S/4HANA</span><span>CS</span><span>DM</span><span>EDM</span><span>B&amp;I</span>
@@ -97,24 +94,26 @@
           </p>
           <p data-i18n="about.p2">
             Me especializo en los módulos <strong>CS, DM, EDM, Billing &amp; Invoicing (B&amp;I)</strong> y Seguridad,
-            combinando la visión funcional con un perfil técnico en <strong>.NET, Java, SQL y servicios web</strong>.
-            Soy Técnico Universitario en Programación (UTN) y estoy finalizando la Licenciatura en Ciencia de Datos.
+            combinando la visión funcional con un perfil técnico: <strong>leo y analizo código ABAP y realizo debugging</strong>
+            para diagnosticar incidencias en profundidad y definir soluciones precisas junto a los equipos de desarrollo.
+            Soy Técnico Superior en Sistemas y Programación (UTN) y estoy finalizando la Licenciatura en Ciencia de Datos.
           </p>
+          <h3 class="services__title" data-i18n="svc.title">Qué aporto</h3>
           <div class="services">
             <article class="card">
               <div class="card__icon">⚡</div>
               <h3 data-i18n="svc.1.t">Consultoría SAP IS-U</h3>
-              <p data-i18n="svc.1.d">Análisis de procesos, diseño de soluciones y evaluación de impactos en CS, DM, EDM, B&amp;I y Seguridad.</p>
+              <p data-i18n="svc.1.d">Análisis de procesos, diseño de soluciones y evaluación de impactos en CS, DM, EDM, B&amp;I y Seguridad. Experiencia en implementaciones, AMS y evolutivos: traduzco las necesidades del negocio en soluciones funcionales sólidas y acompaño todo el ciclo, desde el relevamiento hasta las pruebas y la puesta en producción.</p>
             </article>
             <article class="card">
-              <div class="card__icon">🚀</div>
-              <h3 data-i18n="svc.2.t">Implementación S/4HANA</h3>
-              <p data-i18n="svc.2.d">Design Authority, pruebas E2E Salesforce ↔ SAP, procesos de Switching, gestión de defectos y puesta en marcha.</p>
+              <div class="card__icon">🔄</div>
+              <h3 data-i18n="svc.2.t">Visión E2E del negocio</h3>
+              <p data-i18n="svc.2.d">Perfil <strong>all-around</strong> con visión del ciclo comercial completo en Salesforce y su integración con SAP IS-U y S/4HANA: gestión de datos maestros, oportunidades y ofertas, configuración de productos, contratación y activación de contratos con la distribuidora hasta su alta en SAP.</p>
             </article>
             <article class="card">
               <div class="card__icon">🧩</div>
               <h3 data-i18n="svc.3.t">Desarrollo &amp; Integración</h3>
-              <p data-i18n="svc.3.d">Back-end .NET / Java, SQL Server, PostgreSQL, integraciones SOAP/REST con SoapUI y Postman.</p>
+              <p data-i18n="svc.3.d">Habilidades en desarrollo back-end con .NET y Java, bases de datos SQL Server y PostgreSQL, e integraciones SOAP/REST probadas con SoapUI y Postman.</p>
             </article>
           </div>
         </div>
@@ -125,59 +124,8 @@
     <section id="experiencia" class="section section--alt">
       <div class="container">
         <h2 class="section__title reveal" data-i18n="exp.title">Experiencia</h2>
-        <ol class="timeline">
-          <li class="timeline__item reveal highlight">
-            <div class="timeline__meta"><span data-i18n="exp.1.date">02/2026 — Presente</span> · Madrid, <span data-i18n="c.spain">España</span></div>
-            <h3>Senior Consultant · <span class="accent">Deloitte</span></h3>
-            <p class="timeline__project" data-i18n="exp.1.project">Proyecto: Naturgy Industrial — Implementación SAP S/4HANA Utilities</p>
-            <ul>
-              <li data-i18n="exp.1.b1">Miembro del <strong>Design Authority Board (DAB)</strong>: validación y definición de soluciones funcionales y técnicas.</li>
-              <li data-i18n="exp.1.sf">Visión <strong>end-to-end (E2E) del proceso de negocio entre Salesforce y SAP IS-U</strong>: modelo de objetos de Salesforce, sus relaciones y su integración con SAP a lo largo del ciclo comercial.</li>
-              <li data-i18n="exp.1.sw">Procesos de <strong>Switching</strong> con las distribuidoras: solicitudes de activación, altas y cambios de comercializador, y su seguimiento de extremo a extremo entre Salesforce y SAP.</li>
-              <li data-i18n="exp.1.b2">Análisis de procesos de negocio y requerimientos funcionales.</li>
-              <li data-i18n="exp.1.b3">Evaluación de impactos y definición de soluciones dentro del ecosistema SAP IS-U.</li>
-              <li data-i18n="exp.1.b4">Coordinación con equipos funcionales, técnicos y de negocio.</li>
-              <li data-i18n="exp.1.b5">Pruebas integrales (E2E), gestión de incidencias y seguimiento de defectos.</li>
-              <li data-i18n="exp.1.b6">Elaboración y revisión de documentación funcional y técnica; soporte en diseño, implementación y puesta en marcha.</li>
-            </ul>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__meta">05/2025 — 02/2026 · Buenos Aires, Argentina</div>
-            <h3>Functional Consultant ERP · Softtek</h3>
-            <ul>
-              <li data-i18n="exp.2.b1">Consultor funcional Billing &amp; Invoicing (B&amp;I).</li>
-              <li data-i18n="exp.2.b2">Consultor técnico-funcional CS | DM | EDM en el sector de luz, agua y gas.</li>
-              <li data-i18n="exp.2.b3">Documentación técnica y funcional, resolución de incidencias, evolutivos y gestión de proyectos.</li>
-            </ul>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__meta">08/2024 — 05/2025 · Buenos Aires, Argentina</div>
-            <h3>Packaged App Development Sr. Analyst · Accenture</h3>
-            <ul>
-              <li data-i18n="exp.3.b1">Gestión de las mesas funcionales de B&amp;I y Contrataciones (CS).</li>
-              <li data-i18n="exp.3.b2">Gestión del backlog con el cliente: priorización, definición de necesidades y seguimiento de entregables.</li>
-              <li data-i18n="exp.3.b3">Administración de recursos y SLA, definición de estrategias y análisis de soluciones.</li>
-            </ul>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__meta">05/2022 — 07/2024 · Buenos Aires, Argentina</div>
-            <h3>Packaged App Development Analyst · Accenture</h3>
-            <ul>
-              <li data-i18n="exp.4.b1">Consultor funcional SAP IS-U especializado en CS, DM, EDM y Seguridad, con experiencia en S/4HANA y .NET.</li>
-              <li data-i18n="exp.4.b2">Integración de sistemas mediante Web Services y SQL; soporte a SAP y Salesforce.</li>
-              <li data-i18n="exp.4.b3">Gestión de incidencias, análisis de requerimientos, debugging, ServiceNow y Jira (ITSM).</li>
-            </ul>
-          </li>
-          <li class="timeline__item reveal">
-            <div class="timeline__meta">03/2021 — 04/2022 · Buenos Aires, Argentina</div>
-            <h3>Application Development Associate · Accenture</h3>
-            <ul>
-              <li data-i18n="exp.5.b1">Consultor SAP IS-U — CS | DM | EDM | Seguridad.</li>
-              <li data-i18n="exp.5.b2">Soporte y capacitación a usuarios, relevamiento de incidencias y documentación funcional.</li>
-              <li data-i18n="exp.5.b3">QA Tester de funcionalidades desarrolladas en SAP.</li>
-            </ul>
-          </li>
-        </ol>
+        <!-- Filled from js/data.js (section "experiencia") -->
+        <ol class="timeline" id="timeline"></ol>
       </div>
     </section>
 
@@ -185,53 +133,8 @@
     <section id="proyectos" class="section">
       <div class="container">
         <h2 class="section__title reveal" data-i18n="proj.title">Proyectos</h2>
-        <div class="projects">
-          <article class="project project--featured reveal">
-            <span class="tag" data-i18n="proj.featured">Destacado · Deloitte</span>
-            <h3>Naturgy Industrial</h3>
-            <p class="project__country">🇪🇸 <span data-i18n="c.spain">España</span> · SAP S/4HANA Utilities</p>
-            <p data-i18n="proj.1.d">Implementación de SAP S/4HANA para el negocio industrial de Naturgy. Participo en el Design Authority Board,
-              en el diseño de soluciones IS-U, pruebas E2E y la puesta en marcha, con una visión completa del flujo
-              <strong>Salesforce ↔ SAP</strong> y de los procesos de <strong>Switching</strong> con las distribuidoras.</p>
-            <div class="chips"><span>S/4HANA</span><span>IS-U</span><span>Salesforce</span><span>Switching</span><span>DAB</span><span>E2E</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>ENEL Argentina</h3>
-            <p class="project__country">🇦🇷 Argentina · SAP IS-U</p>
-            <p data-i18n="proj.2.d">AMS de facturación y contrataciones: gestión de backlog, SLA y mesas funcionales B&amp;I y CS.</p>
-            <div class="chips"><span>B&amp;I</span><span>CS</span><span>AMS</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>ENEL Chile</h3>
-            <p class="project__country">🇨🇱 Chile · SAP IS-U</p>
-            <p data-i18n="proj.3.d">Soporte funcional, resolución de incidencias y evolutivos en CS, DM y EDM.</p>
-            <div class="chips"><span>CS</span><span>DM</span><span>EDM</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>ENEL Colombia · Codensa</h3>
-            <p class="project__country">🇨🇴 Colombia · SAP IS-U</p>
-            <p data-i18n="proj.4.d">Consultoría funcional y QA en procesos de Utilities, integraciones vía Web Services.</p>
-            <div class="chips"><span>IS-U</span><span>Web Services</span><span>QA</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>ENEL Colombia · Emgesa</h3>
-            <p class="project__country">🇨🇴 Colombia · SAP IS-U</p>
-            <p data-i18n="proj.5.d">Soporte a usuarios, seguridad y documentación funcional.</p>
-            <div class="chips"><span data-i18n="chip.security">Seguridad</span><span data-i18n="chip.support">Soporte</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>ESSBIO</h3>
-            <p class="project__country">🇨🇱 Chile · <span data-i18n="proj.6.sector">Sector agua</span></p>
-            <p data-i18n="proj.6.d">Consultoría SAP IS-U para el sector sanitario: incidencias, requerimientos y capacitación.</p>
-            <div class="chips"><span>IS-U</span><span data-i18n="chip.water">Agua</span></div>
-          </article>
-          <article class="project reveal">
-            <h3>Senderos Seguros</h3>
-            <p class="project__country">💻 <span data-i18n="proj.7.type">Desarrollo .NET / Java</span></p>
-            <p data-i18n="proj.7.d">Proyecto de desarrollo back-end con base de datos SQL.</p>
-            <a class="link" href="https://github.com/GabrielV6/SenderosSeguros" target="_blank" rel="noopener" data-i18n="proj.github">Ver en GitHub →</a>
-          </article>
-        </div>
+        <!-- Filled from js/data.js (section "proyectos") -->
+        <div class="projects" id="projects"></div>
       </div>
     </section>
 
@@ -242,21 +145,21 @@
         <div class="skills reveal">
           <div class="card">
             <h3>SAP</h3>
-            <div class="chips"><span>SAP IS-U</span><span>S/4HANA</span><span>CS</span><span>DM</span><span>EDM</span><span>B&amp;I</span><span>BIIN</span><span>Switching</span><span>Salesforce ↔ SAP</span><span data-i18n="chip.security">Seguridad</span><span>ABAP (debugging)</span></div>
+            <div class="chips"><span>SAP IS-U</span><span>S/4HANA</span><span>CS</span><span>DM</span><span>EDM</span><span>B&amp;I</span><span>BIIN</span><span>Salesforce ↔ SAP</span><span data-i18n="chip.security">Seguridad</span><span>ABAP (debugging)</span></div>
           </div>
           <div class="card">
             <h3 data-i18n="skills.dev">Desarrollo</h3>
-            <div class="chips"><span>C# / .NET</span><span>Java</span><span>C/C++</span><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span><span>Salesforce</span></div>
+            <div class="chips"><span>C# / .NET</span><span>Java</span><span>C/C++</span><span>SQL Server</span><span>PostgreSQL</span><span>MySQL</span></div>
           </div>
           <div class="card">
             <h3 data-i18n="skills.tools">Herramientas</h3>
-            <div class="chips"><span>SoapUI</span><span>Postman</span><span>GitHub</span><span>Jira</span><span>ServiceNow</span><span>MS Project</span><span>MS Office</span></div>
+            <div class="chips"><span>SoapUI</span><span>Postman</span><span>GitHub</span><span>Visual Studio Code</span><span>Jira</span><span>ServiceNow</span><span>MS Project</span><span>MS Office</span></div>
           </div>
           <div class="card">
             <h3 data-i18n="skills.edu">Educación</h3>
             <ul class="edu">
               <li data-i18n="edu.1"><strong>Licenciatura en Ciencia de Datos</strong><br />Universidad del Gran Rosario · 2024 — Presente (defensa de tesis)</li>
-              <li data-i18n="edu.2"><strong>Técnico Universitario en Programación</strong><br />UTN — FRGP · 2021 — 2024</li>
+              <li data-i18n="edu.2"><strong>Técnico Superior en Sistemas y Programación</strong><br />UTN — FRGP · 2021 — 2024</li>
             </ul>
             <h3 data-i18n="skills.lang">Idiomas</h3>
             <p data-i18n="skills.langs">Español (nativo) · Inglés (intermedio)</p>
@@ -298,6 +201,7 @@
     <div class="container">© <span id="year"></span> Gabriel Vargas · Senior Consultant SAP IS-U</div>
   </footer>
 
+  <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

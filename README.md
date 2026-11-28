@@ -14,9 +14,6 @@ Usa [FormSubmit](https://formsubmit.co), gratis y sin backend.
 3. (Opcional) Para ocultar tu email del código, reemplaza `CONTACT_EMAIL` en `js/main.js` por el alias aleatorio que te da FormSubmit.
 
 ## Editar contenido
-- Textos en español: `index.html` (elementos con `data-i18n`)
-- Textos en inglés: objeto `EN` en `js/main.js`, con la misma clave `data-i18n`
-- Colores de los modos claro y oscuro: variables `[data-theme="dark"]` y `[data-theme="light"]` al inicio de `css/styles.css`
-- CV: reemplaza `assets/GabrielVargas_CV.pdf`
+Consulta **[EDITAR.md](EDITAR.md)**: experiencia, proyectos y cabecera se editan en `js/data.js`, y se publican con doble clic en `publicar.bat`.
 
 El idioma por defecto es español. El tema sigue la preferencia del sistema operativo. Ambas elecciones se recuerdan en el navegador del visitante.

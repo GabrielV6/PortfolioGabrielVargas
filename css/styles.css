@@ -191,7 +191,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
   font-size: 1.4rem; background: var(--accent-soft); margin-bottom: 1rem;
 }
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.25rem; }
+.services__title { margin-top: 2.25rem; font-size: 1.25rem; }
+.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1rem; }
 
 /* ---------- Timeline ---------- */
 .timeline { list-style: none; position: relative; padding-left: 2rem; }
@@ -234,6 +235,10 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tag { align-self: flex-start; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: .75rem; padding: .2rem .7rem; border-radius: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .4rem; }
 .link { margin-top: auto; font-weight: 600; }
+.tag--soft { background: var(--accent-soft); color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); }
+.flag { width: 20px; height: 15px; border-radius: 3px; vertical-align: -2px; object-fit: cover; box-shadow: 0 0 0 1px var(--border); }
+.project__tasks { color: var(--muted); padding-left: 1.1rem; font-size: .92rem; display: grid; gap: .3rem; }
+.project__tasks li::marker { color: var(--accent); }
 
 /* ---------- Skills ---------- */
 .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
@@ -271,8 +276,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .hero__inner, .contact, .skills { grid-template-columns: 1fr; }
-  .services, .projects { grid-template-columns: 1fr 1fr; }
+  .hero__inner, .contact, .skills, .services { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
   .nav__toggle { display: inline-grid; }
