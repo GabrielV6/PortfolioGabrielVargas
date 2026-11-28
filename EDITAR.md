@@ -1,47 +1,31 @@
-# Cómo actualizar el portfolio (sin IA)
+# Cómo editar y publicar el portfolio (sin IA)
 
-## Cambio de trabajo: `editar.bat` (recomendado)
+1. Doble clic en **`editar.bat`**. Se abre **tu propio portfolio en modo edición** en el navegador (no cierres la ventana negra mientras lo usas).
+2. Cada sección tiene un botón **✏️ Editar**. En Experiencia y Proyectos también puedes **hacer clic directamente en un puesto o proyecto**.
+3. Se abre un panel lateral donde puedes:
+   - corregir textos (columna izquierda en español, derecha en inglés; si dejas el inglés vacío, se usa el español);
+   - **+ Añadir**, **✕ Eliminar** y reordenar (**↑ ↓**) puestos, proyectos, tareas, etiquetas, tarjetas…;
+   - usar `**texto**` para poner negrita.
+4. **Aplicar** te muestra el cambio en la página. **💾 Guardar y publicar** (en el panel o en la barra de abajo) lo sube a GitHub; la web se actualiza en 1-2 minutos.
 
-1. Doble clic en **`editar.bat`**. Se abre un formulario en tu navegador (no cierres la ventana negra mientras lo usas).
-2. Rellena:
-   - **Fechas:** fin del puesto actual e inicio del nuevo.
-   - **Nuevo puesto:** empresa, rol, lugar, logo (opcional) y tareas (una por línea; `**texto**` = negrita).
-   - **Cabecera y "Sobre mí":** ciudad, etiquetas bajo la foto, titular, resumen y primer párrafo de "Sobre mí". Vienen rellenos con lo actual; cámbialos para que hablen del nuevo puesto. Si queda alguna mención al puesto anterior, el editor te avisa antes de publicar.
-   - **Proyecto destacado** (opcional): sustituye a la tarjeta grande de Proyectos.
-   - Los campos en inglés son opcionales; si los dejas vacíos se usa el español.
-3. Pulsa **Actualizar y publicar**. La web se actualiza en GitHub en 1-2 minutos.
+La barra de abajo indica si tienes **cambios sin publicar**. Si intentas cerrar la página con cambios pendientes, te avisa.
 
-Qué hace automáticamente:
-- Pone la fecha de fin a tu puesto actual y lo pasa a segundo plano.
-- Coloca el nuevo puesto primero en la experiencia, resaltado, y en la cabecera.
-- Actualiza el título de la pestaña, la vista previa al compartir en LinkedIn/WhatsApp y el pie de página.
-- Recalcula proyectos, países y años de experiencia.
-- Hace commit y push a GitHub.
+## Cambio de trabajo
 
-Si marcas **"Solo guardar en mi ordenador"**, no publica: revisa con doble clic en `index.html` y publica después con `publicar.bat`.
+Botón **🆕 Nuevo puesto** de la barra inferior: fechas, empresa, puesto, logo, tareas, cabecera y "Sobre mí". El puesto actual pasa a segundo plano automáticamente (fecha de fin, sin resaltar) y el nuevo ocupa la cabecera y el primer lugar.
 
-## Corregir cualquier texto: pestaña "Editar todo"
+## Si te equivocas
 
-En el mismo editor (`editar.bat`), la pestaña **Editar todo** muestra todas las secciones de la web: cabecera, experiencia, proyectos, "Qué aporto", habilidades, educación, idiomas y contacto. Puedes corregir textos, añadir o quitar elementos (`+ Añadir`, `✕ Quitar`) y reordenarlos (`↑ ↓`). Luego pulsa **Guardar y publicar**.
+- **Lo más sencillo:** abre la sección, elimina o corrige lo que añadiste y vuelve a pulsar **Guardar y publicar**.
+- **Volver atrás del todo:** botón **🕘 Historial** → **↩ Volver a esta versión** en la versión anterior al error. Se publica sola y no se pierde nada.
 
-Se calculan solos: años de experiencia (desde "Inicio de tu carrera"), número de proyectos, países y, en los textos de "Sobre mí", `{años}`, `{proyectos}` y `{clientes}`.
+## Datos que se calculan solos
 
-## Deshacer un error: pestaña "Historial / deshacer"
+Años de experiencia (desde "Inicio de tu carrera" en la Cabecera), número de proyectos, países, y en "Sobre mí" los comodines `{años}`, `{proyectos}` y `{clientes}`.
 
-Muestra tus últimas publicaciones. Pulsa **↩ Volver a esta versión** en la versión anterior al error y la web vuelve a como estaba (se publica sola). No se pierde nada: lo deshecho queda en el historial y también puedes volver a ello.
+## Otros
 
-También puedes quitar un elemento concreto desde **Editar todo** (`✕ Quitar`). Si quitas el puesto actual a mano, recuerda dejar vacío el campo "Hasta" del puesto anterior para que vuelva a ser el actual; con el Historial eso se hace solo.
-
-## Otros cambios
-
-- **Corregir un texto a mano:** `js/data.js` (formato JSON: claves y textos entre comillas dobles, comas entre elementos). Luego `publicar.bat`.
 - **CV:** reemplaza `assets/GabrielVargas_CV.pdf` (mismo nombre) y ejecuta `publicar.bat`.
-- **Foto:** reemplaza `assets/profile.jpg`.
-
-> Si una sección aparece vacía tras editar `data.js` a mano, falta una coma o unas comillas. Pulsa F12 → *Console* para ver el error.
-
-## Requisitos
-
-- Python instalado (ya lo tienes en este ordenador).
-- En otro ordenador: instala Python y Git, y clona el repositorio:
+- **Foto:** reemplaza `assets/profile.jpg` y ejecuta `publicar.bat`.
+- **Requisitos:** Python y Git (ya instalados en este ordenador). En otro ordenador: instálalos y clona el repositorio con
   `git clone https://github.com/GabrielV6/PortfolioGabrielVargas.git`

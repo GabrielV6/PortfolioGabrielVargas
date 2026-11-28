@@ -7,6 +7,7 @@ Only listens on localhost.
 import base64
 import html
 import json
+import mimetypes
 import re
 import subprocess
 import sys
@@ -15,11 +16,11 @@ import webbrowser
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "js" / "data.js"
 INDEX = ROOT / "index.html"
-FORM = Path(__file__).resolve().parent / "editor.html"
 PORT = 8770
 MAX_BODY = 5 * 1024 * 1024
 
@@ -228,19 +229,30 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, code, body, ctype="application/json"):
         data = body if isinstance(body, bytes) else body.encode("utf-8")
         self.send_response(code)
-        self.send_header("Content-Type", ctype + "; charset=utf-8")
+        self.send_header("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith(("text/", "application/j")) else ""))
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(data)
 
     def do_GET(self):
-        if self.path in ("/", "/index.html"):
-            return self.send(200, FORM.read_bytes(), "text/html")
-        if self.path == "/api/data":
+        path = unquote(urlparse(self.path).path)
+        if path == "/api/data":
             return self.send(200, json.dumps(read_data()[1], ensure_ascii=False))
-        if self.path == "/api/history":
+        if path == "/api/history":
             return self.send(200, json.dumps(history(), ensure_ascii=False))
-        self.send(404, '{"error":"not found"}')
+        if path in ("/", "/index.html"):
+            # The real website plus the edit-mode layer
+            page = INDEX.read_text(encoding="utf-8")
+            page = page.replace("</head>", '  <link rel="stylesheet" href="/editor/inline.css" />\n</head>', 1)
+            page = page.replace("</body>", '  <script src="/editor/inline.js"></script>\n</body>', 1)
+            return self.send(200, page, "text/html")
+        # Static files of the website (never .git or the editor's Python code)
+        target = (ROOT / path.lstrip("/")).resolve()
+        if ROOT not in target.parents or ".git" in target.parts or target.suffix == ".py" or not target.is_file():
+            return self.send(404, '{"error":"not found"}')
+        ctype = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        self.send(200, target.read_bytes(), ctype)
 
     def do_POST(self):
         # Only accept requests coming from this editor page
