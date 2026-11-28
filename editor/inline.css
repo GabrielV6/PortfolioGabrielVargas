@@ -21,20 +21,56 @@ body { padding-bottom: 96px; }
 .ed-btn--sm { padding: .3rem .7rem; font-size: .78rem; }
 .ed-btn:disabled { opacity: .5; cursor: wait; }
 
-/* Section edit buttons */
-.ed-host { position: relative; }
-.ed-sec-btn {
-  position: absolute; top: 1.2rem; right: max(1rem, calc((100% - 1120px) / 2)); z-index: 40;
-  box-shadow: 0 6px 20px rgba(0,0,0,.25); background: var(--card-solid);
-}
-.ed-host:hover { outline: 2px dashed color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: -6px; }
-.ed-clickable { cursor: pointer; position: relative; }
-.ed-clickable:hover { outline: 2px solid var(--accent); outline-offset: 2px; }
-.ed-clickable:hover::after {
-  content: "✏️ Clic para editar"; position: absolute; top: .5rem; right: .6rem; font-size: .72rem; font-weight: 700;
-  background: var(--accent); color: var(--accent-ink); padding: .15rem .55rem; border-radius: 999px; pointer-events: none;
-}
+.ed-btn--sm:disabled { cursor: default; }
+.ed-lang { font-size: .78rem; color: var(--muted); }
+.ed-lang b { color: var(--accent); }
+.ed-help { font-size: .75rem; color: var(--muted); max-width: 330px; line-height: 1.3; }
+@media (max-width: 1100px) { .ed-help { display: none; } }
 
+/* In-place editing: any text with data-p */
+.ed-on [data-p] { border-radius: 6px; transition: background .15s, box-shadow .15s; cursor: text; }
+.ed-on [data-p]:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.ed-on [data-p]:focus { outline: none; box-shadow: 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ed-on [data-p]:empty { display: inline-block; min-width: 3ch; }
+.ed-on [data-p]:empty::before { content: attr(data-ph); opacity: .45; font-style: italic; pointer-events: none; }
+.ed-on .chips [data-p]:focus, .ed-on #hero-badges [data-p]:focus { min-width: 4ch; }
+
+/* Things changed with a click (photo, logos, flags, links, years) */
+.ed-on .avatar { cursor: pointer; position: relative; }
+.ed-on .avatar::after {
+  content: "📷 Cambiar foto"; position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(0,0,0,.5); color: #fff; font-weight: 700; opacity: 0; transition: opacity .2s;
+}
+.ed-on .avatar:hover::after { opacity: 1; }
+.ed-on [data-url], .ed-on #years { cursor: pointer; }
+.ed-on [data-url]:hover, .ed-on #years:hover { outline: 2px dashed var(--accent); outline-offset: 3px; border-radius: 6px; }
+.ed-on .company-logo[data-url]:hover { outline-style: solid; }
+.ed-empty { opacity: .55; font-style: italic; }
+.ed-flag { display: inline-block; }
+
+/* Item toolbar (move / highlight / delete) */
+.ed-hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 10px; }
+.ed-tb {
+  position: absolute; z-index: 999; display: none; gap: .3rem; align-items: center;
+  background: var(--card-solid); border: 1px solid var(--accent); border-radius: 999px; padding: .2rem .3rem .2rem .7rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,.3);
+}
+.ed-tb .ed-btn--sm { padding: .15rem .55rem; font-size: .72rem; }
+.ed-tb__lbl { font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); margin-right: .15rem; }
+
+/* "+ Añadir" buttons under every list */
+.ed-add-inline {
+  display: inline-block; margin: .4rem 0; padding: .2rem .7rem; font: inherit; font-size: .75rem; font-weight: 700;
+  color: var(--accent); background: transparent; border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  border-radius: 999px; cursor: pointer; opacity: .6; transition: opacity .15s, background .15s;
+}
+.ed-add-inline:hover { opacity: 1; background: var(--accent-soft); }
+/* Optional empty fields and the "+" of inner lists only appear on the item under the mouse */
+.ed-on [data-i]:not(:hover):not(:focus-within) .ed-opt,
+.ed-on [data-i]:not(:hover):not(:focus-within) [data-i] + .ed-add-inline,
+.ed-on [data-i]:not(:hover):not(:focus-within) .ed-add-inline { visibility: hidden; }
+.ed-on [data-i]:not(:hover):not(:focus-within) .ed-opt { display: none; }
+#timeline + .ed-add-inline, #projects + .ed-add-inline, #services + .ed-add-inline, #skills + .ed-add-inline { display: block; margin: 1rem auto 0; padding: .5rem 1.2rem; font-size: .85rem; opacity: .85; }
 /* Drawer */
 .ed-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); backdrop-filter: blur(2px); z-index: 1001; }
 .ed-drawer {
@@ -73,7 +109,7 @@ body { padding-bottom: 96px; }
 .ed-hist small { color: var(--muted); }
 
 .ed-toast {
-  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); z-index: 1003; max-width: min(560px, 92%);
+  position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 1003; max-width: min(560px, 92%);
   background: var(--card-solid); border: 1px solid var(--border); border-radius: 14px; padding: .8rem 1rem;
   box-shadow: 0 12px 40px rgba(0,0,0,.35); font-size: .9rem;
 }

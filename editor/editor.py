@@ -74,6 +74,22 @@ def bump_version():
     INDEX.write_text(re.sub(r"\?v=[0-9]+", f"?v={v}", text), encoding="utf-8", newline="\n")
 
 
+def save_logo(name, data_url, ctype):
+    if not data_url:
+        raise ValueError("No se recibió ninguna imagen.")
+    ext = ".jpg" if "jpeg" in (ctype or "") else ".png"
+    logo_path = ROOT / "assets" / "logos" / (slug(html.unescape(re.sub(r"<[^>]+>", "", name or "logo"))) + ext)
+    logo_path.parent.mkdir(parents=True, exist_ok=True)
+    logo_path.write_bytes(base64.b64decode(data_url.split(",")[-1]))
+    return f"assets/logos/{logo_path.name}"
+
+
+def save_photo(data_url):
+    if not str(data_url).startswith("data:image/jpeg;base64,"):
+        raise ValueError("La foto debe ser una imagen.")
+    (ROOT / "assets" / "profile.jpg").write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+
+
 def apply_new_job(f):
     header, data = read_data()
     exp, perfil = data["experiencia"], data["perfil"]
@@ -99,11 +115,7 @@ def apply_new_job(f):
         "destacado": True,
     }
     if f.get("logo_b64"):
-        ext = ".jpg" if "jpeg" in (f.get("logo_type") or "") else ".png"
-        logo_path = ROOT / "assets" / "logos" / (slug(f["empresa"]) + ext)
-        logo_path.parent.mkdir(parents=True, exist_ok=True)
-        logo_path.write_bytes(base64.b64decode(f["logo_b64"].split(",")[-1]))
-        job["logo"] = f"assets/logos/{logo_path.name}"
+        job["logo"] = save_logo(f["empresa"], f["logo_b64"], f.get("logo_type"))
     if (f.get("proyecto_es") or "").strip():
         job["proyecto"] = bi(f["proyecto_es"], f.get("proyecto_en"))
     es_t, en_t = lines(f.get("tareas_es")), lines(f.get("tareas_en"))
@@ -262,15 +274,20 @@ class Handler(BaseHTTPRequestHandler):
         length = int(self.headers.get("Content-Length", 0))
         if length > MAX_BODY:
             return self.send(413, '{"ok":false,"log":"Archivo demasiado grande"}')
-        if self.path not in ("/api/new-job", "/api/save", "/api/restore"):
+        if self.path not in ("/api/new-job", "/api/save", "/api/restore", "/api/upload"):
             return self.send(404, '{"error":"not found"}')
         try:
             f = json.loads(self.rfile.read(length) or b"{}")
+            if self.path == "/api/upload":
+                # Company logo chosen in the page: stored now, published with the next save
+                return self.send(200, json.dumps({"ok": True, "path": save_logo(f.get("name"), f.get("data"), f.get("type"))}))
             if self.path == "/api/restore":
                 restore(f.get("hash", ""))
                 msg = f"Restaurar versión {f['hash']}"
             elif self.path == "/api/save":
                 save_all(f.get("data"))
+                if f.get("photo"):
+                    save_photo(f["photo"])
                 title, msg = None, "Actualización de contenido del portfolio"
             else:
                 title = apply_new_job(f)

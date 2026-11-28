@@ -76,42 +76,61 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const flag = (code) => (code ? `<img class="flag" src="https://flagcdn.com/w40/${esc(code.toLowerCase())}.png" alt="" width="20" height="15" /> ` : "");
 let contentRendered = false;
 
+// Local editor only (editar.bat): every text is tagged with its place in data.js so it can be edited in place
+const editing = () => window.PORTFOLIO_EDIT === true;
+const E = (path, html, ph = "") => (editing() ? `<span data-p="${path}" data-ph="${esc(ph)}">${html}</span>` : html);
+const A = (attrs) => (editing() ? " " + attrs : "");
+
 function renderContent() {
   const L = LABELS[lang];
+  const ed = editing();
   const { perfil, experiencia, proyectos } = PORTFOLIO;
   // Content after the first render must not wait for the scroll animation again
   const rv = contentRendered ? "reveal visible" : "reveal";
+  const chips = (list, path) => list.map((t, i) => `<span${A(`data-i="${path}.${i}" data-p="${path}.${i}"`)}>${tr(t)}</span>`).join("");
+  const items = (list, path) => list.map((t, i) => `<li${A(`data-i="${path}.${i}"`)}>${E(`${path}.${i}`, tr(t))}</li>`).join("");
 
-  document.getElementById("hero-eyebrow").innerHTML = [perfil.puesto, perfil.empresa, perfil.ciudad].map(tr).filter(Boolean).join(" · ");
-  document.getElementById("hero-title").innerHTML = tr(perfil.titulo);
-  document.getElementById("hero-lead").innerHTML = tr(perfil.resumen);
+  document.getElementById("hero-eyebrow").innerHTML = ed
+    ? [E("perfil.puesto", tr(perfil.puesto), "Puesto"), E("perfil.empresa", tr(perfil.empresa), "Empresa"), E("perfil.ciudad", tr(perfil.ciudad), "Ciudad")].join(" · ")
+    : [perfil.puesto, perfil.empresa, perfil.ciudad].map(tr).filter(Boolean).join(" · ");
+  document.getElementById("hero-title").innerHTML = E("perfil.titulo", tr(perfil.titulo), "Titular");
+  document.getElementById("hero-lead").innerHTML = E("perfil.resumen", tr(perfil.resumen), "Resumen");
 
-  document.getElementById("timeline").innerHTML = experiencia.map((e) => `
-    <li class="timeline__item ${rv} ${e.destacado ? "highlight" : ""}">
-      <div class="timeline__meta">${tr(e.desde)} — ${e.hasta ? tr(e.hasta) : L.present}${e.lugar ? ` · ${tr(e.lugar)}` : ""}</div>
-      <div class="timeline__head">
-        ${e.logo ? `<img class="company-logo" src="${esc(e.logo)}" alt="${esc(tr(e.empresa))}" width="44" height="44" />` : `<span class="company-logo company-logo--text">${esc(tr(e.empresa).charAt(0))}</span>`}
-        <h3>${tr(e.cargo)} · <span class="${e.destacado ? "accent" : ""}">${tr(e.empresa)}</span></h3>
-      </div>
-      ${e.proyecto ? `<p class="timeline__project">${tr(e.proyecto)}</p>` : ""}
-      <ul>${(e.tareas || []).map((t) => `<li>${tr(t)}</li>`).join("")}</ul>
-    </li>`).join("");
-
-  document.getElementById("projects").innerHTML = proyectos.map((p) => {
-    const tag = p.destacado
-      ? `<span class="tag">${L.featured}${p.empresa ? ` · ${tr(p.empresa)}` : ""}</span>`
-      : p.empresa ? `<span class="tag tag--soft">${tr(p.empresa)}</span>` : "";
-    const link = p.enlace
-      ? `<a class="link" href="${esc(p.enlace)}" target="_blank" rel="noopener">${/github\.com/.test(p.enlace) ? L.github : L.link}</a>`
-      : "";
+  document.getElementById("timeline").innerHTML = experiencia.map((e, i) => {
+    const p = `experiencia.${i}`;
+    const logo = e.logo
+      ? `<img class="company-logo" src="${esc(e.logo)}" alt="${esc(tr(e.empresa))}" width="44" height="44"${A(`data-url="${p}.logo" data-kind="logo"`)} />`
+      : `<span class="company-logo company-logo--text"${A(`data-url="${p}.logo" data-kind="logo"`)}>${esc(tr(e.empresa).charAt(0))}</span>`;
     return `
-    <article class="project ${p.destacado ? "project--featured" : ""} ${rv}">
+    <li class="timeline__item ${rv} ${e.destacado ? "highlight" : ""}"${A(`data-i="${p}"`)}>
+      <div class="timeline__meta">${E(`${p}.desde`, tr(e.desde), "MM/AAAA")} — ${E(`${p}.hasta`, e.hasta ? tr(e.hasta) : L.present, L.present)}${e.lugar || ed ? ` · ${E(`${p}.lugar`, tr(e.lugar), "Lugar")}` : ""}</div>
+      <div class="timeline__head">
+        ${logo}
+        <h3>${E(`${p}.cargo`, tr(e.cargo), "Puesto")} · <span class="${e.destacado ? "accent" : ""}">${E(`${p}.empresa`, tr(e.empresa), "Empresa")}</span></h3>
+      </div>
+      ${e.proyecto || ed ? `<p class="timeline__project">${E(`${p}.proyecto`, tr(e.proyecto), "Proyecto / cliente (opcional)")}</p>` : ""}
+      <ul${A(`data-l="${p}.tareas"`)}>${items(e.tareas || [], `${p}.tareas`)}</ul>
+    </li>`;
+  }).join("");
+
+  document.getElementById("projects").innerHTML = proyectos.map((pr, i) => {
+    const p = `proyectos.${i}`;
+    const emp = E(`${p}.empresa`, tr(pr.empresa), "Empresa (opcional)");
+    const tag = pr.destacado
+      ? `<span class="tag">${L.featured}${pr.empresa || ed ? ` · ${emp}` : ""}</span>`
+      : pr.empresa || ed ? `<span class="tag tag--soft">${emp}</span>` : "";
+    const link = pr.enlace
+      ? `<a class="link" href="${esc(pr.enlace)}" target="_blank" rel="noopener"${A(`data-url="${p}.enlace" data-kind="link"`)}>${/github\.com/.test(pr.enlace) ? L.github : L.link}</a>`
+      : ed ? `<a class="link ed-empty" href="#" data-url="${p}.enlace" data-kind="link">+ Enlace (opcional)</a>` : "";
+    const fl = ed ? `<span class="ed-flag" data-url="${p}.bandera" data-kind="flag" title="Bandera">${flag(pr.bandera) || "🏳️ "}</span>` : flag(pr.bandera);
+    return `
+    <article class="project ${pr.destacado ? "project--featured" : ""} ${rv}"${A(`data-i="${p}"`)}>
       ${tag}
-      <h3>${tr(p.nombre)}</h3>
-      <p class="project__country">${flag(p.bandera)}${tr(p.subtitulo)}</p>
-      ${p.descripcion ? `<p>${tr(p.descripcion)}</p>` : ""}
-      ${p.tareas?.length ? `<ul class="project__tasks">${p.tareas.map((t) => `<li>${tr(t)}</li>`).join("")}</ul>` : ""}
-      ${p.etiquetas?.length ? `<div class="chips">${p.etiquetas.map((t) => `<span>${tr(t)}</span>`).join("")}</div>` : ""}
+      <h3>${E(`${p}.nombre`, tr(pr.nombre), "Nombre del proyecto")}</h3>
+      <p class="project__country">${fl}${E(`${p}.subtitulo`, tr(pr.subtitulo), "Subtítulo")}</p>
+      ${pr.descripcion || ed ? `<p>${E(`${p}.descripcion`, tr(pr.descripcion), "Descripción (opcional)")}</p>` : ""}
+      ${pr.tareas?.length || ed ? `<ul class="project__tasks"${A(`data-l="${p}.tareas"`)}>${items(pr.tareas || [], `${p}.tareas`)}</ul>` : ""}
+      ${pr.etiquetas?.length || ed ? `<div class="chips"${A(`data-l="${p}.etiquetas"`)}>${chips(pr.etiquetas || [], `${p}.etiquetas`)}</div>` : ""}
       ${link}
     </article>`;
   }).join("");
@@ -124,29 +143,31 @@ function renderContent() {
   const clients = clientList.length > 1 ? `${clientList.slice(0, -1).join(", ")} ${L.and} ${clientList.at(-1)}` : clientList.join("");
   const fill = (s) => tr(s).replace(/\{años\}/g, years).replace(/\{proyectos\}/g, proyectos.length).replace(/\{clientes\}/g, esc(clients));
   document.getElementById("years").textContent = `${years}+`;
-  document.getElementById("about-p1").innerHTML = fill(perfil.sobreMi);
-  document.getElementById("about-p2").innerHTML = fill(perfil.sobreMi2);
-  document.getElementById("hero-badges").innerHTML = (perfil.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("");
+  document.getElementById("about-p1").innerHTML = E("perfil.sobreMi", fill(perfil.sobreMi), "Párrafo 1");
+  document.getElementById("about-p2").innerHTML = E("perfil.sobreMi2", fill(perfil.sobreMi2), "Párrafo 2");
+  document.getElementById("hero-badges").innerHTML = ed
+    ? chips(perfil.etiquetas || [], "perfil.etiquetas")
+    : (perfil.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("");
 
   const { servicios = [], habilidades = [], educacion = [], idiomas, contacto = {} } = PORTFOLIO;
-  document.getElementById("services").innerHTML = servicios.map((s) => `
-    <article class="card"><div class="card__icon">${esc(s.icono || "")}</div><h3>${tr(s.titulo)}</h3><p>${tr(s.texto)}</p></article>`).join("");
-  document.getElementById("skills").innerHTML = habilidades.map((g) => `
-    <div class="card"><h3>${tr(g.titulo)}</h3><div class="chips">${(g.etiquetas || []).map((t) => `<span>${tr(t)}</span>`).join("")}</div></div>`).join("") + `
+  document.getElementById("services").innerHTML = servicios.map((s, i) => `
+    <article class="card"${A(`data-i="servicios.${i}"`)}><div class="card__icon">${E(`servicios.${i}.icono`, esc(s.icono || ""), "🙂")}</div><h3>${E(`servicios.${i}.titulo`, tr(s.titulo), "Título")}</h3><p>${E(`servicios.${i}.texto`, tr(s.texto), "Texto")}</p></article>`).join("");
+  document.getElementById("skills").innerHTML = habilidades.map((g, i) => `
+    <div class="card"${A(`data-i="habilidades.${i}"`)}><h3>${E(`habilidades.${i}.titulo`, tr(g.titulo), "Grupo")}</h3><div class="chips"${A(`data-l="habilidades.${i}.etiquetas"`)}>${(g.etiquetas || []).map((t, j) => `<span${A(`data-i="habilidades.${i}.etiquetas.${j}" data-p="habilidades.${i}.etiquetas.${j}"`)}>${tr(t)}</span>`).join("")}</div></div>`).join("") + `
     <div class="card"><h3>${L.edu}</h3>
-      <ul class="edu">${educacion.map((e) => `<li><strong>${tr(e.titulo)}</strong><br />${tr(e.detalle)}</li>`).join("")}</ul>
-      ${idiomas ? `<h3>${L.langs}</h3><p>${tr(idiomas)}</p>` : ""}</div>`;
+      <ul class="edu"${A('data-l="educacion"')}>${educacion.map((e, i) => `<li${A(`data-i="educacion.${i}"`)}><strong>${E(`educacion.${i}.titulo`, tr(e.titulo), "Título")}</strong><br />${E(`educacion.${i}.detalle`, tr(e.detalle), "Centro · años")}</li>`).join("")}</ul>
+      ${idiomas || ed ? `<h3>${L.langs}</h3><p>${E("idiomas", tr(idiomas), "Idiomas")}</p>` : ""}</div>`;
 
   const c = contacto;
-  document.getElementById("contact-intro").innerHTML = tr(c.intro);
-  document.getElementById("contact-note").innerHTML = tr(c.nota);
+  document.getElementById("contact-intro").innerHTML = E("contacto.intro", tr(c.intro), "Texto de contacto");
+  document.getElementById("contact-note").innerHTML = E("contacto.nota", tr(c.nota), "Nota final (opcional)");
   const row = (icon, label, body) => `<li><span class="contact__icon">${icon}</span><div><small>${label}</small>${body}</div></li>`;
-  const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+  const ext = (url, text, path) => `<a href="${esc(url)}" target="_blank" rel="noopener"${A(`data-url="${path}" data-kind="link"`)}>${text}</a>`;
   document.getElementById("contact-list").innerHTML = [
-    c.ubicacion && row("📍", L.loc, tr(c.ubicacion)),
-    c.email && row("✉️", "Email", `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`),
-    c.linkedin && row("💼", "LinkedIn", ext(c.linkedin, esc(c.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")))),
-    c.whatsapp && row("💬", "WhatsApp", ext(c.whatsapp, tr(c.whatsappTexto) || "WhatsApp")),
+    (c.ubicacion || ed) && row("📍", L.loc, E("contacto.ubicacion", tr(c.ubicacion), "Ciudad, País")),
+    c.email && row("✉️", "Email", `<a href="mailto:${esc(c.email)}"${A('data-url="contacto.email" data-kind="email"')}>${esc(c.email)}</a>`),
+    c.linkedin && row("💼", "LinkedIn", ext(c.linkedin, esc(c.linkedin.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")), "contacto.linkedin")),
+    c.whatsapp && row("💬", "WhatsApp", ext(c.whatsapp, tr(c.whatsappTexto) || "WhatsApp", "contacto.whatsapp")),
   ].filter(Boolean).join("");
 
   // Tab title, description and footer follow the current job

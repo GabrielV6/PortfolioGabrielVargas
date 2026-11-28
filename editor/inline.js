@@ -1,7 +1,9 @@
 // Edit mode for the portfolio. Loaded only by the local editor (editar.bat), never on the public website.
+// Every text of the page is edited in place: click, type, and click outside (or press Enter).
 (() => {
   "use strict";
   const P = PORTFOLIO;
+  window.PORTFOLIO_EDIT = true;
   const $ = (s, r = document) => r.querySelector(s);
   const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const btn = (txt, cls = "", onclick) => { const b = mk("button", "ed-btn " + cls, txt); b.type = "button"; if (onclick) b.onclick = onclick; return b; };
@@ -9,157 +11,289 @@
     const r = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : undefined);
     return r.json();
   };
-
-  // ---------- Text helpers: website stores HTML, the form shows **bold** ----------
   const decode = (s) => { const t = document.createElement("textarea"); t.innerHTML = s; return t.value; };
   const toMd = (h) => decode(String(h ?? "").replace(/<strong>(.*?)<\/strong>/g, "**$1**").replace(/<br\s*\/?>/g, " "));
-  const toHtml = (s) => s.trim().replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   const isBi = (v) => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).every((k) => k === "es" || k === "en");
   const trEs = (v) => (v == null ? "" : typeof v === "string" ? v : v.es ?? "");
 
-  // ---------- Generic form ----------
-  const RAW = new Set(["logo", "enlace", "bandera", "email", "linkedin", "whatsapp", "icono", "desde", "hasta", "inicioCarrera"]);
-  const LONG = new Set(["resumen", "sobreMi", "sobreMi2", "texto", "descripcion", "intro", "tareas"]);
-  const LABEL = {
-    puesto: "Puesto", empresa: "Empresa", ciudad: "Ciudad", titulo: "Título", resumen: "Resumen",
-    inicioCarrera: "Inicio de tu carrera (MM/AAAA)", sobreMi: "Párrafo 1", sobreMi2: "Párrafo 2", etiquetas: "Etiquetas",
-    experiencia: "Puestos", cargo: "Puesto", desde: "Desde (MM/AAAA)", hasta: "Hasta (MM/AAAA)", lugar: "Lugar",
-    proyecto: "Proyecto / cliente", destacado: "Destacado (resaltado)", tareas: "Tareas", logo: "Logo (ruta del archivo)",
-    proyectos: "Proyectos", nombre: "Nombre", bandera: "Bandera (código de país)", subtitulo: "Subtítulo",
-    descripcion: "Descripción", enlace: "Enlace (URL)", servicios: "Tarjetas de «Qué aporto»", icono: "Icono (emoji)", texto: "Texto",
-    habilidades: "Grupos de habilidades", educacion: "Educación", detalle: "Detalle", idiomas: "Idiomas",
-    intro: "Introducción", ubicacion: "Ubicación", email: "Email", linkedin: "LinkedIn (URL)", whatsapp: "WhatsApp (URL)",
-    whatsappTexto: "Texto del enlace de WhatsApp", nota: "Nota final",
+  // ---------- Paths like "experiencia.0.tareas.2" point into PORTFOLIO ----------
+  const parse = (path) => path.split(".").map((k) => (/^\d+$/.test(k) ? +k : k));
+  const getAt = (path) => parse(path).reduce((o, k) => (o == null ? undefined : o[k]), P);
+  const parentOf = (path) => { const ks = parse(path), key = ks.pop(); return [ks.reduce((o, k) => o[k], P), key]; };
+  const RAW = new Set(["desde", "hasta", "icono"]);
+  const NOUN = { experiencia: "puesto", proyectos: "proyecto", servicios: "tarjeta", habilidades: "grupo", educacion: "estudio", tareas: "tarea", etiquetas: "etiqueta" };
+  const NEW = {
+    experiencia: () => ({ cargo: "", empresa: "", desde: "", hasta: null, lugar: "", tareas: [] }),
+    proyectos: () => ({ nombre: "", subtitulo: "", descripcion: "", tareas: [], etiquetas: [] }),
+    servicios: () => ({ icono: "⭐", titulo: "", texto: "" }),
+    habilidades: () => ({ titulo: "", etiquetas: [] }),
+    educacion: () => ({ titulo: "", detalle: "" }),
+    tareas: () => "",
+    etiquetas: () => "",
   };
-  const HINT = {
-    hasta: "Vacío = puesto actual («Presente»).", inicioCarrera: "Con esto se calculan los años de experiencia.",
-    sobreMi: "Se calculan solos: {años}, {proyectos} y {clientes}.", sobreMi2: "Puedes usar {años}, {proyectos} y {clientes}.",
-    bandera: "es, ar, cl, co, mx, de, us… Vacío = sin bandera.", destacado: "Solo uno: es el que se resalta (tarjeta grande / punto verde).",
-    email: "También recibe los mensajes del formulario (hay que activarlo en FormSubmit si lo cambias).",
-    logo: "Ej: assets/logos/empresa.png (o súbelo desde «Nuevo puesto»).",
-  };
-  const ITEM_LABEL = { experiencia: "puesto", proyectos: "proyecto", servicios: "tarjeta", habilidades: "grupo", educacion: "estudio", tareas: "tarea", etiquetas: "etiqueta" };
-  const TEMPLATES = {
-    experiencia: { cargo: "", empresa: "", logo: "", desde: "", hasta: null, lugar: "", proyecto: "", destacado: false, tareas: [] },
-    proyectos: { nombre: "", empresa: "", destacado: false, bandera: "", subtitulo: "", descripcion: "", tareas: [], etiquetas: [], enlace: "" },
-    servicios: { icono: "", titulo: "", texto: "" },
-    habilidades: { titulo: "", etiquetas: [] },
-    educacion: { titulo: "", detalle: "" },
-  };
-  const summaryOf = (o) => [o.cargo, o.empresa, o.nombre, o.titulo].filter(Boolean).map((v) => toMd(trEs(v))).slice(0, 2).join(" · ") || "(nuevo)";
+  const listKey = (path) => parse(path).filter((k) => typeof k === "string").at(-1);
 
-  function textBox(value, long) {
-    const e = long || String(value).length > 70 ? mk("textarea") : mk("input");
-    if (e.tagName === "TEXTAREA") e.rows = Math.max(2, Math.ceil(String(value).length / 70));
-    e.value = value;
-    return e;
-  }
-  function renderBi(v, key) {
-    const wrap = mk("div", "ed-bi");
-    const es = textBox(toMd(trEs(v)), LONG.has(key)), en = textBox(toMd(isBi(v) ? v.en ?? "" : ""), LONG.has(key));
-    en.placeholder = "Vacío = igual que en español";
-    const a = mk("div"), b = mk("div");
-    a.append(mk("span", null, "ESPAÑOL"), es); b.append(mk("span", null, "INGLÉS"), en);
-    wrap.append(a, b);
-    return { el: wrap, get: () => { const E = toHtml(es.value), N = toHtml(en.value); return !N || N === E ? E : { es: E, en: N }; } };
-  }
-  function render(v, key) {
-    if (Array.isArray(v) || (v == null && TEMPLATES[key])) return renderArray(v || [], key);
-    if (v && typeof v === "object" && !isBi(v)) return renderObject(v);
-    if (typeof v === "boolean") {
-      const c = mk("input"); c.type = "checkbox"; c.checked = v;
-      return { el: c, get: () => c.checked };
-    }
-    if (RAW.has(key)) { const i = mk("input"); i.value = v ?? ""; return { el: i, get: () => i.value.trim() || null }; }
-    return renderBi(v ?? "", key);
-  }
-  function renderObject(o, tplKey) {
-    const obj = TEMPLATES[tplKey] ? { ...structuredClone(TEMPLATES[tplKey]), ...o } : o;
-    const box = mk("div"), getters = {};
-    for (const [k, val] of Object.entries(obj)) {
-      const f = mk("div", "field"), r = render(val, k);
-      f.append(mk("span", "lbl", LABEL[k] || k), r.el);
-      if (HINT[k]) f.append(mk("span", "hint", HINT[k]));
-      box.append(f); getters[k] = r.get;
-    }
-    return {
-      el: box,
-      get: () => {
-        const out = {};
-        for (const [k, g] of Object.entries(getters)) {
-          const val = g();
-          if (k !== "hasta" && (val === null || val === "" || val === false || (Array.isArray(val) && !val.length))) continue;
-          out[k] = val;
-        }
-        return out;
-      },
-    };
-  }
-  function renderArray(arr, key) {
-    const box = mk("div"), list = mk("div"), items = [];
-    list.dataset.list = key;
-    const isObj = !!TEMPLATES[key], noun = ITEM_LABEL[key] || "elemento";
-    const add = (val, open) => {
-      const it = isObj ? mk("details", "ed-item") : mk("div", "ed-row");
-      const r = isObj ? renderObject(val, key) : render(val, key);
-      const ctrl = mk("div", "ed-ctrl");
-      const entry = { it, get: r.get };
-      const move = (d) => {
-        const i = items.indexOf(entry), j = i + d;
-        if (j < 0 || j >= items.length) return;
-        items.splice(i, 1); items.splice(j, 0, entry);
-        d < 0 ? list.insertBefore(it, items[j + 1].it) : list.insertBefore(items[j - 1].it, it);
-      };
-      ctrl.append(
-        btn("↑", "ed-btn--sm", () => move(-1)), btn("↓", "ed-btn--sm", () => move(1)),
-        btn(isObj ? `✕ Eliminar ${noun}` : "✕", "ed-btn--sm ed-btn--danger", () => {
-          if (!isObj || confirm(`¿Eliminar este ${noun}?`)) { items.splice(items.indexOf(entry), 1); it.remove(); }
-        }),
-      );
-      if (isObj) { it.append(mk("summary", null, summaryOf(val)), r.el, ctrl); it.open = !!open; }
-      else { const g = mk("div", "grow"); g.append(r.el); it.append(g, ctrl); }
-      items.push(entry); list.append(it);
-      return it;
-    };
-    arr.forEach((v) => add(v));
-    const plus = btn(`+ Añadir ${noun}`, "ed-btn--sm ed-add", () => {
-      const it = add(isObj ? structuredClone(TEMPLATES[key]) : "", true);
-      it.scrollIntoView({ behavior: "smooth", block: "center" });
-      it.querySelector("input, textarea")?.focus();
+  // ---------- Undo ----------
+  const undoStack = [];
+  const undoBtn = btn("↶ Deshacer", "", () => {
+    const s = undoStack.pop(); if (!s) return;
+    const d = JSON.parse(s);
+    Object.keys(P).forEach((k) => delete P[k]);
+    Object.assign(P, d);
+    refresh(); setDirty(true);
+    undoBtn.disabled = !undoStack.length;
+  });
+  function snapshot() { undoStack.push(JSON.stringify(P)); if (undoStack.length > 100) undoStack.shift(); undoBtn.disabled = false; }
+
+  // ---------- Text editing ----------
+  const escT = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\u00a0/g, " ");
+  // Only plain text and bold survive (Ctrl+B = bold)
+  function cleanHtml(node) {
+    let out = "";
+    node.childNodes.forEach((n) => {
+      if (n.nodeType === 3) out += escT(n.nodeValue);
+      else if (n.nodeName === "BR") out += " ";
+      else if (n.nodeName === "B" || n.nodeName === "STRONG") { const inner = cleanHtml(n); if (inner.trim()) out += `<strong>${inner}</strong>`; }
+      else if (n.nodeType === 1) out += cleanHtml(n);
     });
-    box.append(list, plus);
-    return { el: box, get: () => items.map((e) => e.get()).filter((v) => v !== "" && !(v && typeof v === "object" && !Object.keys(v).length)) };
+    return out.replace(/\s+/g, " ").replace(/<\/strong><strong>/g, "").trim();
+  }
+  const sameHtml = (a, b) => { const x = mk("div"), y = mk("div"); x.innerHTML = a || ""; y.innerHTML = b || ""; return cleanHtml(x) === cleanHtml(y); };
+  const rawHtml = (path) => {
+    const v = getAt(path), key = parse(path).at(-1);
+    return RAW.has(key) ? escT(String(v ?? "")) : tr(v);
+  };
+
+  function setText(path, html) {
+    const [obj, key] = parentOf(path), cur = obj[key];
+    if (!html) {
+      if (lang === "en" && isBi(cur)) obj[key] = cur.es;
+      else if (lang === "es" && typeof key === "number") obj.splice(key, 1); // empty task/tag = removed
+      else if (lang === "es") delete obj[key];
+      return;
+    }
+    if (lang === "es") obj[key] = isBi(cur) ? { ...cur, es: html } : html;
+    else obj[key] = isBi(cur) ? { ...cur, en: html } : cur && !sameHtml(cur, html) ? { es: cur, en: html } : html;
   }
 
-  // ---------- Sections of the website ----------
-  const keep = (obj, keys, v) => keys.forEach((k) => (k in v ? (obj[k] = v[k]) : delete obj[k]));
-  const HEAD = ["puesto", "empresa", "ciudad", "titulo", "resumen", "etiquetas", "inicioCarrera"];
-  const SECTIONS = [
-    { sel: ".hero", title: "Cabecera", help: "Lo primero que se ve: puesto, empresa, ciudad, titular, resumen y etiquetas bajo tu foto.",
-      get: () => Object.fromEntries(HEAD.map((k) => [k, P.perfil[k] ?? (k === "etiquetas" ? [] : "")])), set: (v) => keep(P.perfil, HEAD, v) },
-    { sel: "#sobre-mi", title: "Sobre mí y «Qué aporto»", help: "Los dos párrafos de presentación y las tarjetas de lo que aportas.",
-      get: () => ({ sobreMi: P.perfil.sobreMi ?? "", sobreMi2: P.perfil.sobreMi2 ?? "", servicios: P.servicios || [] }),
-      set: (v) => { keep(P.perfil, ["sobreMi", "sobreMi2"], v); P.servicios = v.servicios || []; } },
-    { sel: "#experiencia", title: "Experiencia", list: "experiencia", items: "#timeline > li",
-      help: "El primer puesto es el que aparece arriba. El actual es el que tiene «Hasta» vacío. Para cambiar de trabajo usa «Nuevo puesto».",
-      get: () => ({ experiencia: P.experiencia }), set: (v) => (P.experiencia = v.experiencia || []) },
-    { sel: "#proyectos", title: "Proyectos", list: "proyectos", items: "#projects > article",
-      help: "Marca «Destacado» en uno solo: será la tarjeta grande.",
-      get: () => ({ proyectos: P.proyectos }), set: (v) => (P.proyectos = v.proyectos || []) },
-    { sel: "#habilidades", title: "Habilidades y formación", help: "Grupos de etiquetas (SAP, Desarrollo, Herramientas…), estudios e idiomas.",
-      get: () => ({ habilidades: P.habilidades || [], educacion: P.educacion || [], idiomas: P.idiomas ?? "" }),
-      set: (v) => { P.habilidades = v.habilidades || []; P.educacion = v.educacion || []; P.idiomas = v.idiomas || ""; } },
-    { sel: "#contacto", title: "Contacto", help: "Texto, ubicación y enlaces de contacto.",
-      get: () => ({ ...(P.contacto || {}) }), set: (v) => (P.contacto = v) },
-  ];
+  function commit(el) {
+    const path = el.dataset.p, key = parse(path).at(-1);
+    if (RAW.has(key)) {
+      let v = el.textContent.replace(/\s+/g, " ").trim();
+      if (key === "hasta" && (!v || /^(presente|present|actual)$/i.test(v))) v = null;
+      if ((key === "desde" || key === "hasta") && v && !/^\d{2}\/\d{4}$/.test(v)) {
+        toast("✗ Fecha no válida: usa el formato MM/AAAA, por ejemplo 12/2026.", "err");
+        return;
+      }
+      if ((getAt(path) ?? null) === (v || null)) return;
+      snapshot();
+      const [obj] = parentOf(path);
+      if (v === null && key === "hasta") obj.hasta = null; else if (!v) delete obj[key]; else obj[key] = v;
+      setDirty(true);
+      return;
+    }
+    const html = cleanHtml(el);
+    const [obj, k] = parentOf(path);
+    // A new task/tag left empty simply disappears
+    if (!html && typeof k === "number" && !tr(obj[k])) { obj.splice(k, 1); return; }
+    if (sameHtml(rawHtml(path), html)) return;
+    snapshot(); setText(path, html); setDirty(true);
+  }
 
-  // ---------- Drawer ----------
+  document.addEventListener("focusin", (e) => {
+    const el = e.target.closest?.("[data-p]");
+    if (!el || el.dataset.editing) return;
+    el.dataset.editing = "1";
+    const raw = rawHtml(el.dataset.p);
+    // Show the stored text (e.g. {años} instead of the computed number, empty end date instead of "Presente")
+    if (!sameHtml(el.innerHTML, raw)) { el.innerHTML = raw; caretEnd(el); }
+  });
+  document.addEventListener("focusout", (e) => {
+    const el = e.target.closest?.("[data-p]");
+    // Re-rendering removes the focused element, which also fires focusout: ignore those
+    if (!el || rendering || !el.isConnected) return;
+    if (!el.dataset.cancel) commit(el);
+    setTimeout(refresh, 0);
+  });
+  document.addEventListener("keydown", (e) => {
+    const el = e.target.closest?.("[data-p]");
+    if (!el) {
+      if (e.key === "Escape" && drawer) closeDrawer();
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !e.target.closest?.("input, textarea") && !undoBtn.disabled) { e.preventDefault(); undoBtn.click(); }
+      return;
+    }
+    if (e.key === "Enter") { e.preventDefault(); el.blur(); }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "b") { e.preventDefault(); document.execCommand("bold"); }
+    if (e.key === "Escape") { el.dataset.cancel = "1"; el.blur(); }
+  });
+  document.addEventListener("paste", (e) => {
+    if (!e.target.closest?.("[data-p]")) return;
+    e.preventDefault();
+    document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " "));
+  });
+  function caretEnd(el) {
+    const r = document.createRange(); r.selectNodeContents(el); r.collapse(false);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+
+  // ---------- Links, flags, logos, photo, years ----------
+  const pickFile = (accept) => new Promise((ok) => { const i = mk("input"); i.type = "file"; i.accept = accept; i.onchange = () => ok(i.files[0]); i.click(); });
+  const readURL = (f) => new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(f); });
+  function setValue(path, v) {
+    snapshot();
+    const [obj, key] = parentOf(path);
+    if (v == null || v === "") delete obj[key]; else obj[key] = v;
+    refresh(); setDirty(true);
+  }
+  const ASK = {
+    link: ["Dirección del enlace (URL). Vacío = quitar el enlace:", (v) => !v || /^https?:\/\//.test(v) || "La dirección debe empezar por https://"],
+    email: ["Tu email (también recibe los mensajes del formulario de contacto):", (v) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || "Email no válido."],
+    flag: ["Código del país para la bandera (es, ar, cl, co, mx, us…). Vacío = sin bandera:", (v) => !v || /^[a-z]{2}$/.test(v) || "Usa el código de 2 letras, por ejemplo es."],
+  };
+  async function editUrl(el) {
+    const path = el.dataset.url, kind = el.dataset.kind;
+    if (kind === "logo") {
+      const f = await pickFile("image/png,image/jpeg"); if (!f) return;
+      if (f.size > 2e6) return alert("El logo debe pesar menos de 2 MB.");
+      const empresa = toMd(trEs(getAt(path.replace(/\.logo$/, ".empresa")))) || "logo";
+      const res = await api("/api/upload", { name: empresa, data: await readURL(f), type: f.type });
+      if (!res.ok) return toast("✗ No se pudo guardar el logo.", "err", res.log);
+      return setValue(path, res.path);
+    }
+    const [q, check] = ASK[kind];
+    let v = prompt(q, getAt(path) ?? "");
+    if (v == null) return;
+    v = v.trim(); if (kind === "flag") v = v.toLowerCase();
+    const ok = check(v); if (ok !== true) return alert(ok);
+    if (path === "contacto.whatsapp" && v) {
+      const t = prompt("Texto que se muestra en el enlace de WhatsApp:", toMd(tr(P.contacto.whatsappTexto)) || "Escríbeme por WhatsApp");
+      if (t != null && t.trim()) { snapshot(); setText("contacto.whatsappTexto", escT(t.trim())); }
+    }
+    setValue(path, v);
+  }
+
+  let photo = null;
+  async function changePhoto() {
+    const f = await pickFile("image/*"); if (!f) return;
+    const img = new Image(); img.src = URL.createObjectURL(f); await img.decode();
+    // Square crop (slightly towards the top for portrait photos, where the face usually is)
+    const s = Math.min(img.width, img.height), size = Math.min(800, s);
+    const x = (img.width - s) / 2, y = (img.height - s) * (img.height > img.width ? 0.3 : 0.5);
+    const c = mk("canvas"); c.width = c.height = size;
+    c.getContext("2d").drawImage(img, x, y, s, s, 0, 0, size, size);
+    photo = c.toDataURL("image/jpeg", 0.9);
+    $(".avatar img").src = photo;
+    setDirty(true);
+    toast("📷 Foto cambiada. Pulsa <b>Guardar y publicar</b> para subirla a tu web.", "ok");
+  }
+  function editStart() {
+    const v = prompt("¿Cuándo empezaste tu carrera? (MM/AAAA)\nCon esto se calculan solos los años de experiencia.", P.perfil.inicioCarrera || "");
+    if (v == null) return;
+    if (!/^\d{2}\/\d{4}$/.test(v.trim())) return alert("Usa el formato MM/AAAA, por ejemplo 03/2021.");
+    setValue("perfil.inicioCarrera", v.trim());
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".ed-bar, .ed-drawer, .ed-tb, .ed-toast")) return;
+    const u = e.target.closest("[data-url]");
+    if (u) { e.preventDefault(); return editUrl(u); }
+    if (e.target.closest(".avatar")) { e.preventDefault(); return changePhoto(); }
+    if (e.target.closest("#years")) { e.preventDefault(); return editStart(); }
+    // Inside the content, links must not navigate while editing
+    if (e.target.closest("main a")) e.preventDefault();
+  }, true);
+
+  // ---------- Toolbar of each item: move, highlight, delete ----------
+  const tb = mk("div", "ed-tb");
+  let tbItem = null, tbTimer;
+  function showTb(item) {
+    tbItem?.classList.remove("ed-hover");
+    tbItem = item;
+    if (!item || !item.isConnected) { tb.style.display = "none"; tbItem = null; return; }
+    item.classList.add("ed-hover");
+    const path = item.dataset.i, [list, idx] = parentOf(path), key = listKey(path), noun = NOUN[key] || "elemento";
+    const isObj = typeof list[idx] === "object";
+    const act = (fn) => () => { snapshot(); fn(); showTb(null); refresh(); setDirty(true); };
+    const move = (d) => act(() => { const [x] = list.splice(idx, 1); list.splice(idx + d, 0, x); });
+    const up = btn("↑", "ed-btn--sm", move(-1)), down = btn("↓", "ed-btn--sm", move(1));
+    up.title = "Mover antes"; down.title = "Mover después";
+    up.disabled = idx === 0; down.disabled = idx === list.length - 1;
+    const parts = [mk("span", "ed-tb__lbl", noun), up, down];
+    if (key === "experiencia" || key === "proyectos") {
+      const on = !!list[idx].destacado;
+      const star = btn(on ? "★ Destacado" : "☆ Destacar", "ed-btn--sm" + (on ? " ed-add" : ""), act(() => list.forEach((x, i) => (x.destacado = i === idx && !on))));
+      star.title = key === "experiencia" ? "Resaltar este puesto (punto verde)" : "Tarjeta grande destacada";
+      parts.push(star);
+    }
+    parts.push(btn("✕ Eliminar", "ed-btn--sm ed-btn--danger", () => {
+      if (isObj && !confirm(`¿Eliminar este ${noun}? (Puedes deshacerlo con ↶ Deshacer)`)) return;
+      act(() => list.splice(idx, 1))();
+    }));
+    tb.replaceChildren(...parts);
+    tb.style.display = "flex";
+    const r = item.getBoundingClientRect();
+    tb.style.top = `${scrollY + r.top - tb.offsetHeight + 2}px`;
+    tb.style.left = `${Math.max(8, scrollX + r.right - tb.offsetWidth)}px`;
+  }
+  document.addEventListener("mouseover", (e) => {
+    if (drawer) return;
+    if (tb.contains(e.target)) return clearTimeout(tbTimer);
+    const item = e.target.closest("[data-i]");
+    if (item === tbItem) return clearTimeout(tbTimer);
+    clearTimeout(tbTimer);
+    // Leaving towards a parent (or the toolbar) waits a moment so the toolbar can be reached
+    if (!item || (tbItem && item.contains(tbItem))) tbTimer = setTimeout(() => showTb(item), 450);
+    else showTb(item);
+  });
+
+  // ---------- "+ Añadir" buttons and decoration after every render ----------
+  const STATIC_LISTS = [["#hero-badges", "perfil.etiquetas"], ["#timeline", "experiencia"], ["#projects", "proyectos"], ["#services", "servicios"], ["#skills", "habilidades"]];
+  function addItem(path) {
+    const [obj, key] = parentOf(path);
+    if (!Array.isArray(obj[key])) obj[key] = [];
+    snapshot();
+    obj[key].push(NEW[listKey(path)]());
+    const np = `${path}.${obj[key].length - 1}`;
+    refresh(); setDirty(true);
+    const el = $(`[data-p="${np}"]`) || $(`[data-i="${np}"] [data-p]`);
+    if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus(); }
+  }
+  function decorate() {
+    STATIC_LISTS.forEach(([sel, path]) => { const c = $(sel); if (c) c.dataset.l = path; });
+    document.querySelectorAll("[data-p]").forEach((el) => {
+      el.contentEditable = "true"; el.spellcheck = true;
+      // Empty optional fields of an item (project, link...) stay hidden until you hover the item
+      if (!el.textContent.trim() && el.closest("[data-i]") && /opcional/.test(el.dataset.ph)) (el.closest("p") || el).classList.add("ed-opt");
+    });
+    document.querySelectorAll("a.ed-empty").forEach((a) => a.classList.add("ed-opt"));
+    document.querySelectorAll(".ed-add-inline").forEach((b) => b.remove());
+    document.querySelectorAll("[data-l]").forEach((c) => {
+      const k = listKey(c.dataset.l), b = btn(`+ ${NOUN[k] === "grupo" ? "grupo de habilidades" : NOUN[k]}`, "ed-add-inline", () => addItem(c.dataset.l));
+      b.title = `Añadir ${NOUN[k]}`;
+      c.after(b);
+    });
+    langLbl.innerHTML = `Editando en <b>${lang === "es" ? "ESPAÑOL" : "INGLÉS"}</b>`;
+    langLbl.title = "Cambia el idioma arriba (ES/EN) para editar la otra versión. Si un texto no tiene versión en inglés, se usa el español.";
+    showTb(null);
+  }
+  const renderOriginal = window.renderContent;
+  window.renderContent = function () { renderOriginal(); decorate(); };
+  let rendering = false;
+  function refresh() {
+    const active = document.activeElement?.closest?.("[data-p]")?.dataset.p;
+    rendering = true;
+    try { applyLang(lang); } finally { rendering = false; }
+    const el = active && $(`[data-p="${active}"]`);
+    if (el) { el.focus(); caretEnd(el); }
+  }
+
+  // ---------- Drawer (new job / history) ----------
   let drawer = null;
   function closeDrawer() { drawer?.remove(); drawer = null; document.body.style.overflow = ""; }
   function openDrawer(title, help, body, footerButtons) {
-    closeDrawer();
+    closeDrawer(); showTb(null);
     const overlay = mk("div", "ed-overlay"), d = mk("aside", "ed-drawer");
-    overlay.onclick = () => confirm("¿Cerrar sin aplicar los cambios de este panel?") && closeDrawer();
+    overlay.onclick = () => confirm("¿Cerrar este panel?") && closeDrawer();
     const head = mk("header"); head.append(mk("h3", null, title)); if (help) head.append(mk("p", null, help));
     const b = mk("div", "ed-body"); b.append(body);
     const foot = mk("footer"); foot.append(...footerButtons);
@@ -169,25 +303,9 @@
     return b;
   }
 
-  function editSection(s, itemIndex) {
-    const r = renderObject(s.get());
-    const note = mk("p", "ed-note", "Usa **texto** para negrita. Si dejas vacío el inglés, se usa el español.");
-    const wrap = mk("div"); wrap.append(note, r.el);
-    const apply = () => { s.set(r.get()); refresh(); setDirty(true); closeDrawer(); };
-    const body = openDrawer(`✏️ ${s.title}`, s.help, wrap, [
-      btn("Cancelar", "", closeDrawer),
-      btn("Aplicar (ver en la página)", "", apply),
-      btn("💾 Aplicar y publicar", "ed-btn--primary", () => { apply(); save(); }),
-    ]);
-    if (s.list != null && itemIndex != null) {
-      const it = body.querySelectorAll(`[data-list="${s.list}"] > details`)[itemIndex];
-      if (it) { it.open = true; setTimeout(() => it.scrollIntoView({ block: "start" }), 50); }
-    }
-  }
-
   // ---------- Save / publish ----------
   let dirty = false;
-  const bar = mk("div", "ed-bar"), state = mk("span", "ed-state");
+  const bar = mk("div", "ed-bar"), state = mk("span", "ed-state"), langLbl = mk("span", "ed-lang");
   function setDirty(v) { dirty = v; bar.classList.toggle("dirty", v); state.textContent = v ? "● Cambios sin publicar" : "✓ Publicado"; }
   addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -196,18 +314,38 @@
     const t = mk("div", "ed-toast " + (cls || "")); t.innerHTML = html;
     if (log) { const d = mk("details"); d.append(mk("summary", null, "Ver detalle"), mk("pre", null, log)); t.append(d); }
     document.body.append(t);
-    if (cls === "ok") setTimeout(() => t.remove(), 7000);
+    if (cls === "ok" || cls === "err") setTimeout(() => t.remove(), cls === "ok" ? 7000 : 12000);
     t.onclick = (e) => { if (e.target.tagName !== "SUMMARY") t.remove(); };
   }
-  function refresh() { applyLang(lang); markClickable(); }
+
+  // Empty fields and list items are dropped before saving
+  const KEEP = new Set(["experiencia", "proyectos", "servicios", "habilidades", "educacion"]);
+  function prune(v) {
+    if (Array.isArray(v)) return v.map(prune).filter((x) => x !== "" && x != null && !(typeof x === "object" && !Array.isArray(x) && !Object.keys(x).length));
+    if (v && typeof v === "object") {
+      const o = {};
+      for (const [k, x] of Object.entries(v)) {
+        const y = prune(x);
+        if (k !== "hasta" && (y === "" || y == null || (Array.isArray(y) && !y.length && !KEEP.has(k)))) continue;
+        o[k] = y;
+      }
+      return o;
+    }
+    return v;
+  }
 
   async function save() {
+    document.activeElement?.blur?.();
     const b = bar.querySelector(".ed-btn--primary"); b.disabled = true;
     toast("⏳ Guardando y publicando en GitHub…");
     try {
-      const res = await api("/api/save", { data: P });
-      if (res.ok) { setDirty(false); toast("✓ <b>¡Publicado!</b> En 1-2 minutos se verá en tu web.", "ok", res.log); }
-      else toast("✗ <b>No se pudo publicar.</b> Tus cambios siguen aquí; inténtalo de nuevo.", "err", res.log);
+      const data = prune(P);
+      const res = await api("/api/save", { data, photo });
+      if (res.ok) {
+        Object.keys(P).forEach((k) => delete P[k]); Object.assign(P, data);
+        photo = null; setDirty(false); refresh();
+        toast("✓ <b>¡Publicado!</b> En 1-2 minutos se verá en tu web.", "ok", res.log);
+      } else toast("✗ <b>No se pudo publicar.</b> Tus cambios siguen aquí; inténtalo de nuevo.", "err", res.log);
     } catch { toast("✗ No hay conexión con el editor. ¿Cerraste la ventana negra de editar.bat?", "err"); }
     finally { b.disabled = false; }
   }
@@ -302,30 +440,17 @@
     }));
   }
 
-  // ---------- Wire everything on the page ----------
-  function markClickable() {
-    document.querySelectorAll("#timeline > li, #projects > article").forEach((e) => { e.classList.add("ed-clickable"); e.title = "Clic para editar"; });
-  }
-  SECTIONS.forEach((s) => {
-    const host = $(s.sel); if (!host) return;
-    host.classList.add("ed-host");
-    host.append(btn(`✏️ Editar ${s.title.toLowerCase()}`, "ed-sec-btn", () => editSection(s)));
-    if (s.items) {
-      host.addEventListener("click", (e) => {
-        const item = e.target.closest(s.items);
-        if (!item || e.target.closest("a, button")) return;
-        e.preventDefault();
-        editSection(s, [...item.parentElement.children].indexOf(item));
-      });
-    }
-  });
-
+  // ---------- Bottom bar ----------
   const title = mk("span", "ed-bar__title"); title.innerHTML = "Modo <span>edición</span>";
-  bar.append(title, state, btn("🆕 Nuevo puesto", "", newJob), btn("🕘 Historial", "", history), btn("💾 Guardar y publicar", "ed-btn--primary", save));
-  document.body.append(bar);
+  const help = mk("span", "ed-help", "✎ Clic en cualquier texto para editarlo · pasa el ratón por un elemento para moverlo o eliminarlo · clic en tu foto para cambiarla");
+  undoBtn.disabled = true; undoBtn.title = "Deshacer el último cambio (Ctrl+Z)";
+  bar.append(title, state, langLbl, help, undoBtn, btn("🆕 Nuevo puesto", "", newJob), btn("🕘 Historial", "", history), btn("💾 Guardar y publicar", "ed-btn--primary", save));
+  document.body.append(bar, tb);
+  $(".avatar").title = "Clic para cambiar tu foto";
+  $("#years").closest("li").title = "Clic para cambiar el inicio de tu carrera (los años se calculan solos)";
+  document.body.classList.add("ed-on");
   setDirty(false);
-  markClickable();
+  applyLang(lang);
   const msg = sessionStorage.getItem("ed-msg");
   if (msg) { sessionStorage.removeItem("ed-msg"); toast(msg, "ok"); }
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && drawer) closeDrawer(); });
 })();
