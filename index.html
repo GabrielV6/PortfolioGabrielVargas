@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=1" />
+  <link rel="stylesheet" href="css/styles.css?v=202611282301" />
 </head>
 <body>
   <header class="nav" id="top">
@@ -173,20 +173,22 @@
       <div class="container">
         <h2 class="section__title reveal" data-i18n="contact.title">Contacto</h2>
         <div class="contact reveal">
-          <div class="contact__info">
+          <div class="contact__info card">
+            <h3 data-i18n="contact.heading">Hablemos</h3>
             <p data-i18n="contact.intro">¿Tienes un proyecto SAP IS-U / S/4HANA o una oportunidad laboral? Escríbeme y el mensaje me llegará directamente al correo.</p>
-            <ul>
-              <li>📍 Madrid, <span data-i18n="c.spain">España</span></li>
-              <li>✉️ <a href="mailto:ecgabrielec@hotmail.com">ecgabrielec@hotmail.com</a></li>
-              <li>💼 <a href="https://www.linkedin.com/in/gabriel6v97/" target="_blank" rel="noopener">linkedin.com/in/gabriel6v97</a></li>
-              <li>💬 <a href="https://wa.me/qr/ESZJXPJWN57KC1" target="_blank" rel="noopener">WhatsApp</a></li>
+            <ul class="contact__list">
+              <li><span class="contact__icon">📍</span><div><small data-i18n="contact.loc">Ubicación</small>Madrid, <span data-i18n="c.spain">España</span></div></li>
+              <li><span class="contact__icon">✉️</span><div><small>Email</small><a href="mailto:ecgabrielec@hotmail.com">ecgabrielec@hotmail.com</a></div></li>
+              <li><span class="contact__icon">💼</span><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/gabriel6v97/" target="_blank" rel="noopener">linkedin.com/in/gabriel6v97</a></div></li>
+              <li><span class="contact__icon">💬</span><div><small>WhatsApp</small><a href="https://wa.me/qr/ESZJXPJWN57KC1" target="_blank" rel="noopener" data-i18n="contact.wa">Escríbeme por WhatsApp</a></div></li>
             </ul>
+            <p class="contact__note" data-i18n="contact.note">Respondo normalmente en menos de 24 horas.</p>
           </div>
           <form id="contact-form" class="contact__form glass" novalidate>
             <label><span data-i18n="form.name">Nombre</span><input type="text" name="name" required maxlength="100" autocomplete="name" /></label>
             <label><span>Email</span><input type="email" name="email" required maxlength="150" autocomplete="email" /></label>
             <label><span data-i18n="form.subject">Asunto</span><input type="text" name="subject" required maxlength="150" /></label>
-            <label><span data-i18n="form.message">Mensaje</span><textarea name="message" rows="5" required maxlength="3000"></textarea></label>
+            <label><span data-i18n="form.message">Mensaje</span><textarea name="message" rows="4" required maxlength="3000"></textarea></label>
             <!-- Honeypot anti-spam: humans never fill this -->
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
             <button type="submit" class="btn" data-i18n="form.send">Enviar mensaje</button>
@@ -201,7 +203,7 @@
     <div class="container">© <span id="year"></span> Gabriel Vargas · Senior Consultant SAP IS-U</div>
   </footer>
 
-  <script src="js/data.js?v=1"></script>
-  <script src="js/main.js?v=1"></script>
+  <script src="js/data.js?v=202611282301"></script>
+  <script src="js/main.js?v=202611282301"></script>
 </body>
 </html>

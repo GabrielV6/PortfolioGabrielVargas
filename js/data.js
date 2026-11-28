@@ -35,11 +35,13 @@ const PORTFOLIO = {
   // Para añadir un trabajo nuevo, copia un bloque { ... }, pégalo ARRIBA
   // del todo y cambia los datos. hasta: null  =>  muestra "Presente".
   // destacado: true  =>  resalta el punto de la línea de tiempo.
+  // logo: imagen cuadrada en assets/logos/ (si no hay, se muestra la inicial).
   // ---------------------------------------------------------------
   experiencia: [
     {
       cargo: "Senior Consultant",
       empresa: "Deloitte",
+      logo: "assets/logos/deloitte.png",
       desde: "02/2026",
       hasta: null,
       lugar: { es: "Madrid, España", en: "Madrid, Spain" },
@@ -62,6 +64,7 @@ const PORTFOLIO = {
     {
       cargo: "Functional Consultant ERP",
       empresa: "Softtek",
+      logo: "assets/logos/softtek.png",
       desde: "05/2025",
       hasta: "02/2026",
       lugar: "Buenos Aires, Argentina",
@@ -74,6 +77,7 @@ const PORTFOLIO = {
     {
       cargo: "Packaged App Development Sr. Analyst",
       empresa: "Accenture",
+      logo: "assets/logos/accenture.png",
       desde: "08/2024",
       hasta: "05/2025",
       lugar: "Buenos Aires, Argentina",
@@ -86,6 +90,7 @@ const PORTFOLIO = {
     {
       cargo: "Packaged App Development Analyst",
       empresa: "Accenture",
+      logo: "assets/logos/accenture.png",
       desde: "05/2022",
       hasta: "07/2024",
       lugar: "Buenos Aires, Argentina",
@@ -98,6 +103,7 @@ const PORTFOLIO = {
     {
       cargo: "Application Development Associate",
       empresa: "Accenture",
+      logo: "assets/logos/accenture.png",
       desde: "03/2021",
       hasta: "04/2022",
       lugar: "Buenos Aires, Argentina",

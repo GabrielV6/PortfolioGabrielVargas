@@ -42,6 +42,10 @@ const EN = {
   "chip.security": "Security",
   "contact.title": "Contact",
   "contact.intro": "Do you have an SAP IS-U / S/4HANA project or a job opportunity? Send me a message and it will go straight to my inbox.",
+  "contact.heading": "Let's talk",
+  "contact.loc": "Location",
+  "contact.wa": "Message me on WhatsApp",
+  "contact.note": "I usually reply within 24 hours.",
   "form.name": "Name",
   "form.subject": "Subject",
   "form.message": "Message",
@@ -110,7 +114,10 @@ function renderContent() {
   document.getElementById("timeline").innerHTML = experiencia.map((e) => `
     <li class="timeline__item ${rv} ${e.destacado ? "highlight" : ""}">
       <div class="timeline__meta">${tr(e.desde)} — ${e.hasta ? tr(e.hasta) : L.present}${e.lugar ? ` · ${tr(e.lugar)}` : ""}</div>
-      <h3>${tr(e.cargo)} · <span class="${e.destacado ? "accent" : ""}">${tr(e.empresa)}</span></h3>
+      <div class="timeline__head">
+        ${e.logo ? `<img class="company-logo" src="${esc(e.logo)}" alt="${esc(tr(e.empresa))}" width="44" height="44" />` : `<span class="company-logo company-logo--text">${esc(tr(e.empresa).charAt(0))}</span>`}
+        <h3>${tr(e.cargo)} · <span class="${e.destacado ? "accent" : ""}">${tr(e.empresa)}</span></h3>
+      </div>
       ${e.proyecto ? `<p class="timeline__project">${tr(e.proyecto)}</p>` : ""}
       <ul>${(e.tareas || []).map((t) => `<li>${tr(t)}</li>`).join("")}</ul>
     </li>`).join("");
