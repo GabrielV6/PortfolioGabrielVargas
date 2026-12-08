@@ -4,7 +4,7 @@ Tienda online ligera para **Fragmento** ([@fragmento.sd](https://www.instagram.c
 
 - **Tienda pública:** https://gabrielv6.github.io/PortfolioGabrielVargas/fragmento/
 - **Panel (online, pedidos y lista de espera):** https://gabrielv6.github.io/PortfolioGabrielVargas/fragmento/admin/
-- **Panel completo (en la computadora):** doble clic en `abrir-panel.bat` → http://127.0.0.1:8780/admin/
+- **Panel completo (en la computadora):** doble clic en `Gabriel IA\Fragmento\Abrir panel Fragmento.bat` (o `fragmento\abrir-panel.bat`) → http://127.0.0.1:8780/admin/
 - **Manual para la propietaria:** [MANUAL.md](MANUAL.md)
 
 Es un proyecto independiente dentro del repositorio del portfolio: vive solo en la carpeta `fragmento/` (más un workflow opcional `.github/workflows/fragmento-keepalive.yml`). No modifica ningún archivo del portfolio.
@@ -83,7 +83,14 @@ Toda la personalización (nombre, logo, colores, tipografías, Instagram, WhatsA
 ## 3. Requisitos de la computadora de administración
 
 - **Python 3.9+** y **Git** instalados.
-- El repositorio clonado: `git clone https://github.com/GabrielV6/PortfolioGabrielVargas.git`
+- Una copia local que contenga **solo Fragmento** (separada del portfolio, aunque en GitHub compartan repositorio):
+  ```bash
+  git clone --filter=blob:none --no-checkout https://github.com/GabrielV6/PortfolioGabrielVargas.git Fragmento
+  cd Fragmento
+  git sparse-checkout set --no-cone "/fragmento/"
+  git checkout main
+  ```
+  Y en la copia del portfolio, para no ver la carpeta de Fragmento: `git sparse-checkout set --no-cone "/*" "!/fragmento/"`.
 - Permiso para publicar (push) en el repositorio. Si la propietaria usa **su** computadora, hay que invitarla como colaboradora (GitHub → Settings → Collaborators) y que inicie sesión una vez (Git Credential Manager se abre solo en el primer "Guardar y publicar").
 
 ---

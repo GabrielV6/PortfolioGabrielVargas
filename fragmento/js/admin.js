@@ -118,7 +118,7 @@ function renderLocalOnly() {
   $$("[data-needs-local]").forEach((el) => {
     el.innerHTML = `<div class="notice notice--info"><h3>Esta sección se usa desde tu computadora</h3>
       <p>Para cambiar productos, precios, fotos o la configuración de la tienda, abrí el panel con un doble clic en
-      <b>abrir-panel.bat</b> (carpeta <code>fragmento</code>). Así los cambios se publican de forma segura en GitHub.</p>
+      <b>Abrir panel Fragmento.bat</b> (carpeta <code>Gabriel IA\\Fragmento</code>). Así los cambios se publican de forma segura en GitHub.</p>
       <p class="small muted">Desde aquí (online) podés gestionar <b>Pedidos</b> y la <b>Lista de espera</b>.</p></div>`;
   });
 }

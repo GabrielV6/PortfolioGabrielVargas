@@ -4,7 +4,7 @@ Todo se maneja desde el navegador, sin tocar código.
 
 ## Abrir el panel
 
-- **En la computadora (todo):** doble clic en **`abrir-panel.bat`** (carpeta `fragmento`). Se abre el panel en el navegador. No cierres la ventana negra mientras lo usás.
+- **En la computadora (todo):** doble clic en **`Abrir panel Fragmento.bat`** (carpeta `Gabriel IA\Fragmento`). Se abre el panel en el navegador. No cierres la ventana negra mientras lo usás.
 - **Desde el celular o cualquier lugar (solo pedidos y lista de espera):** https://gabrielv6.github.io/PortfolioGabrielVargas/fragmento/admin/
 
 ## Productos
