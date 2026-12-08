@@ -1,0 +1,23 @@
+# Fragmento: keeps the free Supabase project awake (free projects pause after 7 days without activity).
+# Does nothing until the repository variable FRAGMENTO_API_URL is set
+# (Settings → Secrets and variables → Actions → Variables). It only affects the Fragmento backend.
+name: Fragmento · keep-alive
+
+on:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping fragmento-api (health check)
+        env:
+          URL: ${{ vars.FRAGMENTO_API_URL }}
+        run: |
+          if [ -z "$URL" ]; then echo "FRAGMENTO_API_URL no configurada: nada que hacer."; exit 0; fi
+          curl -fsS --retry 3 --retry-delay 20 --max-time 60 "$URL"

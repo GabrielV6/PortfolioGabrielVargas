@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "id": "ejemplo-taza-esmaltada",
+      "name": "Ejemplo · Taza esmaltada",
+      "category": "tazas",
+      "price": 18000,
+      "status": "disabled",
+      "archived": false,
+      "stock": 3,
+      "featured": true,
+      "description": "Producto de ejemplo (oculto en la web). Editalo con tus datos y fotos, o eliminalo.",
+      "features": ["Gres de alta temperatura", "Capacidad aproximada: 300 ml", "Apta microondas y lavavajillas"],
+      "media": []
+    },
+    {
+      "id": "ejemplo-florero-mini",
+      "name": "Ejemplo · Florero mini",
+      "category": "floreros",
+      "price": 22000,
+      "status": "disabled",
+      "archived": false,
+      "stock": null,
+      "featured": false,
+      "description": "Otro producto de ejemplo, oculto en la web.",
+      "features": ["Pieza única", "Alto aproximado: 12 cm"],
+      "media": []
+    }
+  ]
+}
