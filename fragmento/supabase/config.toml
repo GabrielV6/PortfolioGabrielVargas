@@ -1,7 +1,0 @@
-# Supabase CLI settings for the Fragmento backend (only used when deploying with the CLI).
-project_id = "fragmento"
-
-[functions.fragmento-api]
-# Public endpoint for the store: requests are validated, rate-limited and (optionally) captcha-checked
-# inside the function itself, so the Supabase JWT check is disabled.
-verify_jwt = false

@@ -1,6 +1,0 @@
-__pycache__/
-*.pyc
-.env
-.env.*
-supabase/.temp/
-supabase/.branches/
