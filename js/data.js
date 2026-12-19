@@ -380,7 +380,6 @@ const PORTFOLIO = {
     },
     {
       "nombre": "Senderos Seguros",
-      "bandera": null,
       "subtitulo": {
         "es": "💻 Desarrollo .NET / Java",
         "en": "💻 .NET / Java development"
@@ -480,11 +479,11 @@ const PORTFOLIO = {
   "educacion": [
     {
       "titulo": {
-        "es": "Licenciatura en Ciencia de Datos",
+        "es": "Licenciado en Ciencia de Datos",
         "en": "Bachelor's in Data Science"
       },
       "detalle": {
-        "es": "Universidad del Gran Rosario · 2024 — Presente (defensa de tesis)",
+        "es": "Universidad del Gran Rosario · 2024 — 2026",
         "en": "Universidad del Gran Rosario · 2024 — Present (thesis defense)"
       }
     },
